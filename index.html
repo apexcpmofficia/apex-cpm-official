@@ -3,65 +3,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050608">
 <title>APEX CPM OFFICIAL</title>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
+:root {
+  --silver:#dfe4ee; --muted:#9299a5; --line:#444b57;
+  --panel:rgba(9,11,15,.88); --blueglow:rgba(157,184,255,.20);
+}
 *{box-sizing:border-box}
-body{margin:0;background:#000;color:#eee;font-family:'Chakra Petch',Arial,sans-serif}
-header{padding:28px 16px 22px;text-align:center}
-.logo{width:110px;height:110px;object-fit:contain}
-.brand{font-size:28px;font-weight:700;letter-spacing:2px;margin-top:8px;color:#e9ecef}
-.sub{color:#9aa0a6;font-size:14px;margin-top:4px}
-.chrome-line{height:3px;background:linear-gradient(90deg,#000,#6d7278,#fff,#6d7278,#000)}
-main{max-width:520px;margin:0 auto;padding:16px}
-h1,h2{font-size:21px;margin:22px 0 12px}
-.panel{background:#0d0e10;padding:18px;border:1px solid #3c4046;border-top:2px solid #cfd3d8;border-radius:4px 18px 4px 18px}
-label{display:block;color:#c3c7cc;font-size:14px;margin:16px 0 6px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;background:#030405;color:#f3f5f8;
+  font-family:'Rajdhani',Arial,sans-serif;font-size:17px;font-weight:600;
+}
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+#fx-bg{position:fixed;inset:0;z-index:-3;width:100%;height:100%;pointer-events:none}
+.bg-wash{
+  position:fixed;inset:0;z-index:-4;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 4%,rgba(83,101,143,.25),transparent 43%),
+    radial-gradient(ellipse at 12% 48%,rgba(91,101,120,.10),transparent 38%),
+    radial-gradient(ellipse at 88% 70%,rgba(120,132,158,.09),transparent 34%),
+    linear-gradient(145deg,#080a0e 0%,#020304 48%,#0a0c10 100%);
+}
+.scanlines{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.12;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.035) 4px);
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+.ambient{
+  position:fixed;z-index:-1;pointer-events:none;width:55vw;height:55vw;max-width:700px;max-height:700px;
+  border-radius:50%;filter:blur(85px);opacity:.11;
+  background:#aebbd6;animation:ambientDrift 18s ease-in-out infinite alternate;
+}
+.ambient.one{top:-30vw;left:-20vw}
+.ambient.two{right:-35vw;bottom:-30vw;animation-delay:-8s;opacity:.07}
+@keyframes ambientDrift{to{transform:translate(14vw,12vh) scale(1.2)}}
+header{position:relative;text-align:center;padding:26px 16px 22px;isolation:isolate}
+header:after{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:radial-gradient(ellipse at 50% 38%,rgba(61,73,102,.28),transparent 68%);
+}
+.logo{display:block;width:min(92vw,540px);height:auto;max-height:260px;object-fit:contain;margin:0 auto;mix-blend-mode:screen;filter:drop-shadow(0 0 12px rgba(210,222,255,.18));animation:logoBreath 4.5s ease-in-out infinite}
+@keyframes logoBreath{50%{filter:brightness(1.13) drop-shadow(0 0 23px rgba(210,222,255,.34))}}
+.sub{margin-top:12px;color:#b7bfcc;font:600 11px 'Orbitron',Arial,sans-serif;letter-spacing:4px}
+.chrome-line{
+  height:2px;position:relative;overflow:hidden;
+  background:linear-gradient(90deg,transparent,#626a78 18%,#fff 50%,#626a78 82%,transparent);
+}
+.chrome-line:after{
+  content:"";position:absolute;top:0;left:-35%;width:28%;height:100%;
+  background:linear-gradient(90deg,transparent,#fff,transparent);filter:blur(1px);
+  animation:lineSweep 4s linear infinite;
+}
+@keyframes lineSweep{to{left:115%}}
+main{width:min(100% - 28px,560px);margin:0 auto;padding:12px 0 26px}
+h1,h2{font:700 italic 19px 'Orbitron',Arial,sans-serif;letter-spacing:.7px;text-shadow:0 0 16px rgba(166,187,255,.22);margin:24px 0 13px}
+.panel{
+  position:relative;overflow:hidden;padding:19px;
+  background:linear-gradient(145deg,rgba(18,21,27,.94),rgba(5,6,8,.94) 65%);
+  border:1px solid #454b56;border-top:2px solid #dfe4ee;
+  box-shadow:0 12px 40px rgba(0,0,0,.42),0 0 22px rgba(151,174,225,.08);
+}
+.panel:before{
+  content:"";position:absolute;top:0;left:-70%;width:45%;height:1px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);animation:panelShine 7s ease-in-out infinite;
+}
+@keyframes panelShine{0%,35%{left:-70%}75%,100%{left:130%}}
+label{display:block;color:#c3c9d3;font-size:14px;margin:16px 0 6px}
 .panel>label:first-child{margin-top:0}
-input,select{width:100%;padding:13px;background:#000;border:1px solid #4a4f55;border-radius:4px;color:#fff;font:16px 'Chakra Petch',Arial,sans-serif}
-input:focus,select:focus,button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+input,select{
+  width:100%;min-height:46px;padding:12px;background:rgba(0,0,0,.72);
+  border:1px solid #4a515d;border-radius:2px;color:#fff;
+  font:600 16px 'Rajdhani',Arial,sans-serif;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+input::placeholder{color:#727985}
+input:focus,select:focus{outline:none;border-color:#dce4f5;box-shadow:0 0 0 2px rgba(195,211,255,.12),0 0 16px rgba(165,190,255,.15)}
 .status{display:flex;gap:10px}
-.status label{flex:1;margin:0;padding:12px 8px;border:1px solid #4a4f55;border-radius:4px;text-align:center}
-.status input{width:auto;accent-color:#ddd}
-button,.tg{display:block;width:100%;padding:15px;margin-top:20px;border:1px solid #fff;border-radius:4px 14px 4px 14px;background:linear-gradient(180deg,#fff 0%,#c9ced4 45%,#858b92 52%,#e4e7ea 100%);color:#000;font:700 16px 'Chakra Petch',Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
-button:disabled{opacity:.5}
-#message{text-align:center;font-size:14px;overflow-wrap:anywhere}
-
-#card{padding:3px;border-radius:18px;background:linear-gradient(135deg,#fff,#5c6168 25%,#e8ebee 50%,#484c52 75%,#fff)}
-.face{background:linear-gradient(155deg,#1c1e22,#050506 55%,#16181b);border-radius:15px;padding:18px}
-.cardhead{display:flex;align-items:center;gap:12px}
-.cardhead img{width:52px;height:52px;object-fit:contain}
-.cardbrand{font-size:17px;font-weight:700}
+.status label{
+  flex:1;margin:0;padding:11px 8px;border:1px solid #4a515d;text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:.2s;
+}
+.status label:has(input:checked){border-color:#dce4f5;background:rgba(191,207,242,.10);box-shadow:inset 0 0 14px rgba(180,199,255,.08)}
+.status input{width:auto;min-height:0;accent-color:#dce4f5}
+button,.tg{
+  display:block;width:100%;min-height:48px;padding:14px 18px;margin-top:19px;
+  border:0;background:linear-gradient(165deg,#fff 0%,#d9dce8 35%,#777e8b 53%,#eceef6 76%,#a4aab7 100%);
+  color:#050608;font:700 13px 'Orbitron',Arial,sans-serif;letter-spacing:.35px;text-align:center;text-decoration:none;
+  cursor:pointer;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
+  transition:filter .18s,transform .18s,box-shadow .18s;box-shadow:0 5px 20px rgba(186,203,245,.10);
+}
+button:hover,.tg:hover{filter:brightness(1.12);box-shadow:0 0 22px rgba(190,208,255,.22)}
+button:active,.tg:active{transform:scale(.975)}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,.tg:focus-visible{outline:2px solid white;outline-offset:4px}
+.sound-toggle{
+  position:fixed;z-index:10;right:12px;top:12px;width:auto;min-height:37px;margin:0;padding:9px 12px;
+  clip-path:none;border:1px solid #747d8d;background:rgba(7,9,13,.82);color:#e8edf7;
+  font:600 10px 'Orbitron',Arial,sans-serif;letter-spacing:.5px;backdrop-filter:blur(10px);
+}
+.sound-toggle[aria-pressed="false"]{color:#9299a5;border-color:#414650}
+#message{text-align:center;font-size:14px;overflow-wrap:anywhere;line-height:1.5;margin-top:12px}
+#card{
+  padding:2px;background:linear-gradient(135deg,#fff,#5c6168 25%,#e8ebee 50%,#484c52 75%,#fff);
+  box-shadow:0 0 24px rgba(174,195,245,.12);
+}
+.face{background:radial-gradient(ellipse at 50% 0%,#151a24 0%,#030405 50%);padding:18px}
+.cardhead{text-align:center}
+.cardhead img{display:block;width:min(100%,260px);height:auto;max-height:125px;object-fit:contain;margin:0 auto 5px}
+.cardbrand{font:700 15px 'Orbitron',Arial,sans-serif;letter-spacing:1px}
 .cardtitle{font-size:12px;color:#a9afb6}
 .face .chrome-line{margin:14px 0}
-.identity{display:flex;align-items:center;gap:14px}
-.avatar{width:92px;height:92px;flex:none}
-.identity strong{display:block;font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+.identity{display:flex;align-items:center;gap:14px;min-width:0}
+.avatar{width:82px;height:82px;flex:none;object-fit:contain}
+.identity strong{display:block;font-size:21px;line-height:1.2;overflow-wrap:anywhere}
 .identity span{display:block;font-size:14px;color:#c3c7cc;margin-top:4px;overflow-wrap:anywhere}
-.identity div{min-width:0}
+.identity>div{min-width:0}
 .cardinfo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 .info small{display:block;color:#8f959c;font-size:11px;margin-bottom:3px}
 .info strong{font-size:15px;overflow-wrap:anywhere}
-.cardfooter{text-align:center;color:#a9afb6;font-size:11px;letter-spacing:1px}
-footer{text-align:center;color:#777;font-size:12px;padding:28px}
-
-/* logo theme: sharp edges, cold chrome, pure black */
-.logo{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
-.sub{letter-spacing:3px;margin-top:8px}
-h1,h2{font-style:italic;font-weight:700;letter-spacing:1px}
-.chrome-line{height:2px;background:linear-gradient(90deg,transparent,#8d929e,#fff,#8d929e,transparent)}
-.panel{background:#08090b;border-color:#3f434c;border-radius:0;border-top:2px solid #e6e8f2}
-input,select,.status label{border-radius:0}
-button,.tg{border:0;border-radius:0;font-style:italic;background:linear-gradient(165deg,#fff 0%,#d9dce8 35%,#5b5f6a 52%,#eceef6 75%,#a4a8b4 100%);clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%)}
-button:focus-visible{outline:none;filter:brightness(1.2);text-decoration:underline}
-#card,.face{border-radius:0}
-.face{background:#000}
-.cardhead{display:block;text-align:center}
-.cardhead img{display:block;width:230px;height:auto;margin:0 auto 6px}
+.cardfooter{text-align:center;color:#a9afb6;font-size:10px;letter-spacing:1px;margin-top:16px}
+footer{text-align:center;color:#777;font-size:12px;padding:26px 16px 32px}
+footer span{color:#aeb6c4}
+.ripple{
+  position:fixed;z-index:20;pointer-events:none;border-radius:50%;width:12px;height:12px;
+  border:1px solid rgba(238,244,255,.85);transform:translate(-50%,-50%) scale(0);
+  animation:rippleOut .65s ease-out forwards;box-shadow:0 0 12px rgba(207,224,255,.4);
+}
+@keyframes rippleOut{to{transform:translate(-50%,-50%) scale(7);opacity:0}}
+@media(max-width:420px){
+  header{padding:38px 10px 18px}
+  .logo{width:96vw}
+  .sub{font-size:9px;letter-spacing:2.5px}
+  main{width:calc(100% - 22px)}
+  .panel{padding:15px}
+  .status{gap:7px}
+  .status label{font-size:14px;padding:10px 4px}
+  .face{padding:13px}
+  .identity{gap:10px}
+  .avatar{width:68px;height:68px}
+  .identity strong{font-size:18px}
+  .cardinfo{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<div class="bg-wash"></div><div class="ambient one"></div><div class="ambient two"></div>
+<div class="scanlines"></div><canvas id="fx-bg" aria-hidden="true"></canvas>
+<button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Turn sound off">SOUND: ON</button>
+
 <header>
  <img src="apex-logo.jpg" class="logo" alt="APEX logo">
  <div class="sub">CPM OFFICIAL COMMUNITY</div>
@@ -72,24 +168,22 @@ button:focus-visible{outline:none;filter:brightness(1.2);text-decoration:underli
 <h1>Member registration</h1>
 <form id="register" class="panel">
  <label for="player">Full name</label>
- <input id="player" required maxlength="60" placeholder="Enter your full name">
+ <input id="player" required maxlength="60" autocomplete="name" placeholder="Enter your full name">
 
  <label for="age">Age</label>
- <input id="age" type="number" min="1" max="120" required placeholder="Enter your age">
+ <input id="age" type="number" min="1" max="120" required inputmode="numeric" placeholder="Enter your age">
 
  <label for="gender">Gender</label>
  <select id="gender" required>
   <option value="">Select gender</option>
-  <option>Male</option>
-  <option>Female</option>
-  <option>Other</option>
+  <option>Male</option><option>Female</option><option>Other</option>
  </select>
 
  <label for="telegram">Telegram username</label>
- <input id="telegram" required placeholder="@username">
+ <input id="telegram" required maxlength="80" autocomplete="off" placeholder="@username">
 
  <label for="cpmid">CPM player ID</label>
- <input id="cpmid" required maxlength="40" placeholder="Enter your CPM ID">
+ <input id="cpmid" required maxlength="40" autocomplete="off" placeholder="Enter your CPM ID">
 
  <label>Player status</label>
  <div class="status">
@@ -97,7 +191,7 @@ button:focus-visible{outline:none;filter:brightness(1.2);text-decoration:underli
   <label><input type="radio" name="status" value="Existing Player" required> Existing Player</label>
  </div>
 
- <button type="submit" id="submitBtn">Submit</button>
+ <button type="submit" id="submitBtn">Submit registration</button>
  <div id="message" aria-live="polite"></div>
 </form>
 
@@ -106,22 +200,16 @@ button:focus-visible{outline:none;filter:brightness(1.2);text-decoration:underli
  <div class="face">
   <div class="cardhead">
    <img src="apex-logo.jpg" alt="APEX logo">
-   <div>
-    <div class="cardbrand">CPM OFFICIAL</div>
-    <div class="cardtitle">Official player pass</div>
-   </div>
+   <div class="cardbrand">CPM OFFICIAL</div>
+   <div class="cardtitle">Official player pass</div>
   </div>
   <div class="chrome-line"></div>
-
   <div class="identity">
    <img class="avatar" alt="APEX avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23777d84'/%3E%3Cstop offset='1' stop-color='%23e8ebee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 2L92 26V74L50 98L8 74V26Z' fill='%23000' stroke='url(%23c)' stroke-width='4'/%3E%3Cpath d='M25 55C25 32 37 22 52 22C68 22 77 36 77 55L72 74H58L50 65L42 74H30Z' fill='url(%23c)'/%3E%3Cpath d='M31 46H72L68 58H37Z' fill='%23000'/%3E%3C/svg%3E">
    <div>
-    <strong id="cplayer">Your Name</strong>
-    <span id="ctelegram">--</span>
-    <span id="regno">Player registration</span>
+    <strong id="cplayer">Your Name</strong><span id="ctelegram">--</span><span id="regno">Player registration</span>
    </div>
   </div>
-
   <div class="cardinfo">
    <div class="info"><small>CPM game ID</small><strong id="ccpmid">--</strong></div>
    <div class="info"><small>Player status</small><strong id="cstatus">--</strong></div>
@@ -130,102 +218,153 @@ button:focus-visible{outline:none;filter:brightness(1.2);text-decoration:underli
    <div class="info"><small>Member number</small><strong id="cmember">Pending</strong></div>
    <div class="info"><small>Join date</small><strong id="cdate">--</strong></div>
   </div>
-
   <div class="chrome-line"></div>
   <div class="cardfooter">APEX CPM OFFICIAL, CAMBODIA</div>
  </div>
 </div>
 <button type="button" id="downloadBtn">Download card as PNG</button>
 </main>
-
-<footer>APEX CPM OFFICIAL © 2027</footer>
+<footer>APEX CPM OFFICIAL <span>© 2027</span></footer>
 
 <script>
+/* Ambient chrome particle field */
+(() => {
+ const canvas=document.getElementById("fx-bg"),ctx=canvas.getContext("2d");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let w=0,h=0,dpr=1,particles=[];
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+  canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+  canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(75,Math.max(24,Math.floor(w*h/16000)));
+  particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.4,v:.12+Math.random()*.32,a:.15+Math.random()*.45,phase:Math.random()*6.28}));
+ }
+ function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(const p of particles){
+   p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}
+   p.phase+=.012;
+   const alpha=p.a*(.65+.35*Math.sin(p.phase));
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+   ctx.fillStyle=`rgba(211,222,244,${alpha})`;ctx.fill();
+   if(p.r>1.35){
+    ctx.strokeStyle=`rgba(190,205,232,${alpha*.25})`;ctx.beginPath();ctx.moveTo(p.x-5,p.y);ctx.lineTo(p.x+5,p.y);ctx.stroke();
+   }
+  }
+  if(!reduced)requestAnimationFrame(draw);
+ }
+ addEventListener("resize",resize,{passive:true});resize();draw();
+})();
+
+/* Synthesized UI sounds: no audio files or autoplay required. */
+let soundEnabled=true,audioCtx=null;
+function playClick(kind="click"){
+ if(!soundEnabled)return;
+ try{
+  audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const now=audioCtx.currentTime;
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  const filter=audioCtx.createBiquadFilter();
+  osc.type="sine";osc.frequency.setValueAtTime(kind==="submit"?660:kind==="download"?820:520,now);
+  osc.frequency.exponentialRampToValueAtTime(kind==="submit"?1040:kind==="download"?1250:760,now+.075);
+  filter.type="lowpass";filter.frequency.value=2600;
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.075,now+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.16);
+  osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
+  osc.start(now);osc.stop(now+.17);
+ }catch(err){/* Audio is optional; registration must still work. */}
+}
+const soundToggle=document.getElementById("soundToggle");
+soundToggle.addEventListener("click",()=>{
+ soundEnabled=!soundEnabled;
+ soundToggle.textContent="SOUND: "+(soundEnabled?"ON":"OFF");
+ soundToggle.setAttribute("aria-pressed",String(soundEnabled));
+ soundToggle.setAttribute("aria-label",soundEnabled?"Turn sound off":"Turn sound on");
+ if(soundEnabled)playClick();
+});
+document.addEventListener("click",e=>{
+ const target=e.target.closest("button,.tg");
+ if(target&&target!==soundToggle&&!target.disabled)playClick(target.id==="submitBtn"?"submit":target.id==="downloadBtn"?"download":"click");
+});
+document.addEventListener("pointerdown",e=>{
+ if(e.target.closest("button,.tg"))return;
+ const ripple=document.createElement("span");ripple.className="ripple";
+ ripple.style.left=e.clientX+"px";ripple.style.top=e.clientY+"px";
+ document.body.appendChild(ripple);setTimeout(()=>ripple.remove(),700);
+},{passive:true});
+
 const WORKER_URL = "https://icy-morning-800d.apexcpmofficial.workers.dev";
-
 const $ = id => document.getElementById(id);
-const form = $("register");
-const message = $("message");
-const submitBtn = $("submitBtn");
-let memberNumber = "";
-let joinDate = "";
-
+const form = $("register"),message = $("message"),submitBtn = $("submitBtn");
+let memberNumber = "",joinDate = "";
 const status = () => form.querySelector('[name="status"]:checked')?.value || "";
 
 function updateCard(){
- $("cplayer").textContent = $("player").value || "Your Name";
- $("cage").textContent = $("age").value || "--";
- $("cgender").textContent = $("gender").value || "--";
- $("ctelegram").textContent = $("telegram").value || "--";
- $("ccpmid").textContent = $("cpmid").value || "--";
- $("cstatus").textContent = status() || "--";
- $("cmember").textContent = memberNumber || "Pending";
- $("cdate").textContent = joinDate || "--";
- $("regno").textContent = memberNumber || "Player registration";
+ $("cplayer").textContent=$("player").value||"Your Name";
+ $("cage").textContent=$("age").value||"--";
+ $("cgender").textContent=$("gender").value||"--";
+ $("ctelegram").textContent=$("telegram").value||"--";
+ $("ccpmid").textContent=$("cpmid").value||"--";
+ $("cstatus").textContent=status()||"--";
+ $("cmember").textContent=memberNumber||"Pending";
+ $("cdate").textContent=joinDate||"--";
+ $("regno").textContent=memberNumber||"Player registration";
 }
-
-form.addEventListener("input", updateCard);
-form.addEventListener("change", updateCard);
+form.addEventListener("input",updateCard);
+form.addEventListener("change",updateCard);
 
 async function generateCard(){
  await document.fonts.ready;
- return html2canvas($("card"), {backgroundColor:"#000000", scale:2});
+ return html2canvas($("card"),{backgroundColor:"#000000",scale:2,useCORS:true});
 }
-
-$("downloadBtn").addEventListener("click", async () => {
+$("downloadBtn").addEventListener("click",async()=>{
  try{
-  updateCard();
-  const canvas = await generateCard();
-  const link = document.createElement("a");
-  link.download = "APEX-PLAYER-CARD.png";
-  link.href = canvas.toDataURL("image/png");
-  link.click();
+  updateCard();const canvas=await generateCard();
+  const link=document.createElement("a");link.download="APEX-PLAYER-CARD.png";
+  link.href=canvas.toDataURL("image/png");link.click();
  }catch(error){
   alert("Could not make the card image. Please take a screenshot instead.");
+  console.error(error);
  }
 });
 
-form.addEventListener("submit", async e => {
+form.addEventListener("submit",async e=>{
  e.preventDefault();
- submitBtn.disabled = true;
- message.textContent = "Submitting...";
-
+ if(!form.reportValidity())return;
+ submitBtn.disabled=true;message.textContent="Submitting...";
  try{
-  joinDate = new Date().toLocaleDateString("en-GB");
-  memberNumber = "APX-" + crypto.randomUUID().replaceAll("-","").slice(0,8).toUpperCase();
+  joinDate=new Date().toLocaleDateString("en-GB");
+  memberNumber="APX-"+crypto.randomUUID().replaceAll("-","").slice(0,8).toUpperCase();
   updateCard();
-
-  const canvas = await generateCard();
-  const data = {
-   playerName: $("player").value.trim(),
-   age: $("age").value,
-   gender: $("gender").value,
-   telegramUsername: $("telegram").value.trim(),
-   cpmId: $("cpmid").value.trim(),
-   memberNumber,
-   joinDate,
-   status: status(),
-   cardImage: canvas.toDataURL("image/png")
+  const canvas=await generateCard();
+  const data={
+   playerName:$("player").value.trim(),age:$("age").value,gender:$("gender").value,
+   telegramUsername:$("telegram").value.trim(),cpmId:$("cpmid").value.trim(),
+   memberNumber,joinDate,status:status(),cardImage:canvas.toDataURL("image/png")
   };
-
-  message.textContent = "Sending your card to APEX for review...";
-  const response = await fetch(WORKER_URL + "/register", {
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(data)
+  message.textContent="Sending your card to APEX for review...";
+  const response=await fetch(WORKER_URL+"/register",{
+   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)
   });
-  const result = await response.json();
-
-  if (!response.ok || !result.success) throw new Error(result.message || "Registration failed");
-  if (!result.connectUrl) throw new Error("Telegram connection link missing.");
-
-  message.textContent = "Opening Telegram. Press Start in the bot. If it did not open, tap the button below.";
-  const link = document.createElement("a");
-  link.href = result.connectUrl;
-  link.textContent = "Open Telegram bot";
-  link.className = "tg";
-  message.appendChild(link);
-  window.location.href = result.connectUrl;
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||"Registration failed");
+  if(!result.connectUrl)throw new Error("Telegram connection link missing.");
+  message.textContent="Opening Telegram. Press Start in the bot. If it did not open, use the button below.";
+  const link=document.createElement("a");link.href=result.connectUrl;
+  link.textContent="Open Telegram bot";link.className="tg";
+  link.target="_blank";link.rel="noopener noreferrer";message.appendChild(link);
+  window.location.href=result.connectUrl;
+ }catch(error){
+  message.textContent="Could not send your registration. Check your internet and try again.";
+  console.error(error);
+ }finally{submitBtn.disabled=false;}
+});
+updateCard();
+</script>
+</body>
+</html>
+on.href = result.connectUrl;
  }catch(error){
   message.textContent = "Could not send your registration. Check your internet and try again.";
   console.error(error);
