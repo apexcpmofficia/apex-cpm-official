@@ -341,6 +341,222 @@ form.addEventListener("submit",async e=>{
   message.textContent="Opening Telegram. Press Start in the bot. If it did not open, use the button below.";
   const link=document.createElement("a");link.href=result.connectUrl;
   link.textContent="Open Telegram bot";link.className="tg";
+  link.target="_blank";link.rel="noopener noreferrer";message.appendChi"Enter your full name">
+
+ <label for="age">Age</label>
+ <input id="age" type="number" min="1" max="120" required inputmode="numeric" placeholder="Enter your age">
+
+ <label for="gender">Gender</label>
+ <select id="gender" required>
+  <option value="">Select gender</option>
+  <option>Male</option><option>Female</option><option>Other</option>
+ </select>
+
+ <label for="telegram">Telegram username</label>
+ <input id="telegram" required maxlength="80" autocomplete="off" placeholder="@username">
+
+ <label for="cpmid">CPM player ID</label>
+ <input id="cpmid" required maxlength="40" autocomplete="off" placeholder="Enter your CPM ID">
+
+ <label>Player status</label>
+ <div class="status">
+  <label><input type="radio" name="status" value="New Player" required> New Player</label>
+  <label><input type="radio" name="status" value="Existing Player" required> Existing Player</label>
+ </div>
+
+ <button type="submit" id="submitBtn">Submit registration</button>
+ <div id="count" role="timer"></div>
+ <div id="message" aria-live="polite"></div>
+</form>
+
+<h2>Your player card</h2>
+<div id="card">
+ <div class="face">
+  <div class="cardhead">
+   <img src="apex-logo.jpg" alt="APEX logo">
+   <div class="cardbrand">CPM OFFICIAL</div>
+   <div class="cardtitle">Official player pass</div>
+  </div>
+  <div class="chrome-line"></div>
+  <div class="identity">
+   <img class="avatar" alt="APEX avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23777d84'/%3E%3Cstop offset='1' stop-color='%23e8ebee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 2L92 26V74L50 98L8 74V26Z' fill='%23000' stroke='url(%23c)' stroke-width='4'/%3E%3Cpath d='M25 55C25 32 37 22 52 22C68 22 77 36 77 55L72 74H58L50 65L42 74H30Z' fill='url(%23c)'/%3E%3Cpath d='M31 46H72L68 58H37Z' fill='%23000'/%3E%3C/svg%3E">
+   <div>
+    <strong id="cplayer">Your Name</strong><span id="ctelegram">--</span><span id="regno">Player registration</span>
+   </div>
+  </div>
+  <div class="cardinfo">
+   <div class="info"><small>CPM game ID</small><strong id="ccpmid">--</strong></div>
+   <div class="info"><small>Player status</small><strong id="cstatus">--</strong></div>
+   <div class="info"><small>Age</small><strong id="cage">--</strong></div>
+   <div class="info"><small>Gender</small><strong id="cgender">--</strong></div>
+   <div class="info"><small>Member number</small><strong id="cmember">Pending</strong></div>
+   <div class="info"><small>Join date</small><strong id="cdate">--</strong></div>
+  </div>
+  <div class="chrome-line"></div>
+  <div class="cardfooter">APEX CPM OFFICIAL, CAMBODIA</div>
+ </div>
+</div>
+<button type="button" id="downloadBtn">Download card as PNG</button>
+</main>
+<footer>APEX CPM OFFICIAL <span>© 2027</span></footer>
+
+<script>
+/* Ambient chrome particle field */
+(() => {
+ const canvas=document.getElementById("fx-bg"),ctx=canvas.getContext("2d");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let w=0,h=0,dpr=1,particles=[];
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+  canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+  canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(75,Math.max(24,Math.floor(w*h/16000)));
+  particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.4,v:.12+Math.random()*.32,a:.15+Math.random()*.45,phase:Math.random()*6.28}));
+ }
+ function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(const p of particles){
+   p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}
+   p.phase+=.012;
+   const alpha=p.a*(.65+.35*Math.sin(p.phase));
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+   ctx.fillStyle=`rgba(211,222,244,${alpha})`;ctx.fill();
+   if(p.r>1.35){
+    ctx.strokeStyle=`rgba(190,205,232,${alpha*.25})`;ctx.beginPath();ctx.moveTo(p.x-5,p.y);ctx.lineTo(p.x+5,p.y);ctx.stroke();
+   }
+  }
+  if(!reduced)requestAnimationFrame(draw);
+ }
+ addEventListener("resize",resize,{passive:true});resize();draw();
+})();
+
+/* Synthesized UI sounds: no audio files or autoplay required. */
+let soundEnabled=true,audioCtx=null;
+function playClick(kind="click"){
+ if(!soundEnabled)return;
+ try{
+  audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const now=audioCtx.currentTime;
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  const filter=audioCtx.createBiquadFilter();
+  osc.type="sine";osc.frequency.setValueAtTime(kind==="submit"?660:kind==="download"?820:520,now);
+  osc.frequency.exponentialRampToValueAtTime(kind==="submit"?1040:kind==="download"?1250:760,now+.075);
+  filter.type="lowpass";filter.frequency.value=2600;
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.075,now+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.16);
+  osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
+  osc.start(now);osc.stop(now+.17);
+ }catch(err){/* Audio is optional; registration must still work. */}
+}
+const soundToggle=document.getElementById("soundToggle");
+soundToggle.addEventListener("click",()=>{
+ soundEnabled=!soundEnabled;
+ soundToggle.textContent="SOUND: "+(soundEnabled?"ON":"OFF");
+ soundToggle.setAttribute("aria-pressed",String(soundEnabled));
+ soundToggle.setAttribute("aria-label",soundEnabled?"Turn sound off":"Turn sound on");
+ if(soundEnabled)playClick();
+});
+document.addEventListener("click",e=>{
+ const target=e.target.closest("button,.tg");
+ if(target&&target!==soundToggle&&!target.disabled)playClick(target.id==="submitBtn"?"submit":target.id==="downloadBtn"?"download":"click");
+});
+
+/* Ripple on every tap, and a light that follows your finger */
+const spot=document.createElement("div");
+spot.id="spot";
+document.body.appendChild(spot);
+const moveSpot=e=>spot.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+addEventListener("pointermove",moveSpot,{passive:true});
+document.addEventListener("pointerdown",e=>{
+ moveSpot(e);
+ const ripple=document.createElement("span");ripple.className="ripple";
+ ripple.style.left=e.clientX+"px";ripple.style.top=e.clientY+"px";
+ document.body.appendChild(ripple);setTimeout(()=>ripple.remove(),850);
+},{passive:true});
+
+/* Sections glide in (the card is left out so the PNG is never faded) */
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(list=>list.forEach(i=>{
+  if(i.isIntersecting){i.target.classList.add("shown");io.unobserve(i.target)}
+ }));
+ document.querySelectorAll("main h1,main h2,.panel").forEach(el=>{el.classList.add("reveal");io.observe(el)});
+}
+
+const WORKER_URL = "https://icy-morning-800d.apexcpmofficial.workers.dev";
+const $ = id => document.getElementById(id);
+const form = $("register"),message = $("message"),submitBtn = $("submitBtn");
+let memberNumber = "",joinDate = "";
+const status = () => form.querySelector('[name="status"]:checked')?.value || "";
+
+function updateCard(){
+ $("cplayer").textContent=$("player").value||"Your Name";
+ $("cage").textContent=$("age").value||"--";
+ $("cgender").textContent=$("gender").value||"--";
+ $("ctelegram").textContent=$("telegram").value||"--";
+ $("ccpmid").textContent=$("cpmid").value||"--";
+ $("cstatus").textContent=status()||"--";
+ $("cmember").textContent=memberNumber||"Pending";
+ $("cdate").textContent=joinDate||"--";
+ $("regno").textContent=memberNumber||"Player registration";
+}
+form.addEventListener("input",updateCard);
+form.addEventListener("change",updateCard);
+
+async function generateCard(){
+ await document.fonts.ready;
+ return html2canvas($("card"),{backgroundColor:"#000000",scale:2,useCORS:true});
+}
+$("downloadBtn").addEventListener("click",async()=>{
+ try{
+  updateCard();const canvas=await generateCard();
+  const link=document.createElement("a");link.download="APEX-PLAYER-CARD.png";
+  link.href=canvas.toDataURL("image/png");link.click();
+ }catch(error){
+  alert("Could not make the card image. Please take a screenshot instead.");
+  console.error(error);
+ }
+});
+
+let countTimer;
+function startCount(seconds){
+ const show=()=>{
+  $("count").innerHTML=seconds>0?seconds+"<small>Sending your ID card...</small>":"...<small>Almost done, please wait</small>";
+  seconds--;
+ };
+ clearInterval(countTimer);show();countTimer=setInterval(show,1000);
+}
+function stopCount(done){
+ clearInterval(countTimer);
+ $("count").innerHTML=done?"&#10003;<small>ID card sent</small>":"";
+}
+
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ submitBtn.disabled=true;message.textContent="Submitting...";
+ startCount(15);
+ try{
+  joinDate=new Date().toLocaleDateString("en-GB");
+  memberNumber="APX-"+crypto.randomUUID().replaceAll("-","").slice(0,8).toUpperCase();
+  updateCard();
+  const canvas=await generateCard();
+  const data={
+   playerName:$("player").value.trim(),age:$("age").value,gender:$("gender").value,
+   telegramUsername:$("telegram").value.trim(),cpmId:$("cpmid").value.trim(),
+   memberNumber,joinDate,status:status(),cardImage:canvas.toDataURL("image/png")
+  };
+  message.textContent="Sending your card to APEX for review...";
+  const response=await fetch(WORKER_URL+"/register",{
+   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)
+  });
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||"Registration failed");
+  if(!result.connectUrl)throw new Error("Telegram connection link missing.");
+  stopCount(true);
+  message.textContent="Opening Telegram. Press Start in the bot. If it did not open, use the button below.";
+  const link=document.createElement("a");link.href=result.connectUrl;
+  link.textContent="Open Telegram bot";link.className="tg";
   link.target="_blank";link.rel="noopener noreferrer";message.appendChier pass</div>
   </div>
   <div class="chrome-line"></div>
