@@ -219,42 +219,23 @@ form.addEventListener("submit", async(e)=>{
   });
 
   
+
 const result = await response.json();
 
 if (!response.ok || !result.success) {
   throw new Error(result.message || "Registration failed");
 }
 
-message.textContent =
-  "Your APEX ID card has been generated and sent to the admin for review!";
+message.textContent = "Registration submitted! Opening Telegram...";
 
 if (result.connectUrl) {
-  const connectBtn = document.createElement("a");
-  connectBtn.href = result.connectUrl;
-  connectBtn.target = "_blank";
-  connectBtn.rel = "noopener noreferrer";
-  connectBtn.textContent = "CONNECT TELEGRAM";
-  connectBtn.style.display = "inline-block";
-  connectBtn.style.padding = "14px 24px";
-  connectBtn.style.marginTop = "15px";
-  connectBtn.style.background = "#d4d4d4";
-  connectBtn.style.color = "#000";
-  connectBtn.style.fontWeight = "bold";
-  connectBtn.style.textDecoration = "none";
-  connectBtn.style.borderRadius = "8px";
-
-  message.appendChild(document.createElement("br"));
-  message.appendChild(connectBtn);
+  window.location.href = result.connectUrl;
+} else {
+  throw new Error("Telegram connection link missing.");
 }
 
-document.getElementById("downloadBtn").scrollIntoView({
-  behavior: "smooth",
-  block: "center"
-});
-
 } catch(error) {
-  message.textContent =
-    "Could not submit registration. Please try again.";
+  message.textContent = "Could not submit registration. Please try again.";
   console.error(error);
 } finally {
   submitBtn.disabled = false;
