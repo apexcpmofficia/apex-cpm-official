@@ -69,10 +69,32 @@ footer{text-align:center;color:#777;font-size:11px;padding:30px}
 <footer>APEX CPM OFFICIAL © 2027</footer>
 
 <script>
-document.getElementById("register").addEventListener("submit",function(e){
- e.preventDefault();
- document.getElementById("message").textContent =
- "Registration form ready. Submission service is not connected yet.";
+const WORKER_URL = "https://icy-morning-800d.apexcpmofficial.workers.dev";
+
+document.getElementById("register").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const message = document.getElementById("message");
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  message.textContent = "Sending application...";
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    message.textContent = result.success
+      ? "Application sent successfully!"
+      : "Submission failed. Please try again.";
+  } catch {
+    message.textContent = "Connection error. Please try again.";
+  }
 });
 </script>
 </body>
