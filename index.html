@@ -1,66 +1,70 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>APEX CPM OFFICIAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif}
-header{padding:18px;text-align:center;border-bottom:1px solid #777;background:#090909}
-.logo{width:105px;height:105px;object-fit:contain}
-.brand{font-size:28px;font-weight:900;letter-spacing:3px}
-.sub{color:#999;font-size:10px;letter-spacing:3px;margin-top:7px}
-main{max-width:650px;margin:35px auto;padding:15px}
-h1{text-align:center;font-size:25px;letter-spacing:2px}
-.desc{text-align:center;color:#999;font-size:13px}
-.panel{background:linear-gradient(145deg,#1b1b1b,#080808);padding:23px;border:1px solid #777;border-radius:12px;margin-top:25px}
-label{display:block;color:#bbb;font-size:12px;margin:18px 0 8px;font-weight:bold}
-input,select{width:100%;padding:14px;background:#101010;border:1px solid #555;border-radius:7px;color:white;font-size:15px}
-input:focus,select:focus{outline:none;border-color:#ddd}
+body{margin:0;background:#000;color:#eee;font-family:'Chakra Petch',Arial,sans-serif}
+header{padding:28px 16px 22px;text-align:center}
+.logo{width:110px;height:110px;object-fit:contain}
+.brand{font-size:28px;font-weight:700;letter-spacing:2px;margin-top:8px;color:#e9ecef}
+.sub{color:#9aa0a6;font-size:14px;margin-top:4px}
+.chrome-line{height:3px;background:linear-gradient(90deg,#000,#6d7278,#fff,#6d7278,#000)}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1,h2{font-size:21px;margin:22px 0 12px}
+.panel{background:#0d0e10;padding:18px;border:1px solid #3c4046;border-top:2px solid #cfd3d8;border-radius:4px 18px 4px 18px}
+label{display:block;color:#c3c7cc;font-size:14px;margin:16px 0 6px}
+.panel>label:first-child{margin-top:0}
+input,select{width:100%;padding:13px;background:#000;border:1px solid #4a4f55;border-radius:4px;color:#fff;font:16px 'Chakra Petch',Arial,sans-serif}
+input:focus,select:focus,button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .status{display:flex;gap:10px}
-.status label{flex:1;border:1px solid #555;border-radius:7px;padding:13px;text-align:center;margin:0;cursor:pointer}
-.status input{width:auto}
-button{width:100%;padding:15px;margin-top:22px;border:1px solid #fff;border-radius:7px;background:linear-gradient(110deg,#fff,#999,#ddd);color:#080808;font-weight:900;letter-spacing:1px;cursor:pointer}
+.status label{flex:1;margin:0;padding:12px 8px;border:1px solid #4a4f55;border-radius:4px;text-align:center}
+.status input{width:auto;accent-color:#ddd}
+button,.tg{display:block;width:100%;padding:15px;margin-top:20px;border:1px solid #fff;border-radius:4px 14px 4px 14px;background:linear-gradient(180deg,#fff 0%,#c9ced4 45%,#858b92 52%,#e4e7ea 100%);color:#000;font:700 16px 'Chakra Petch',Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
 button:disabled{opacity:.5}
-#message{text-align:center;color:#ddd;font-size:13px;overflow-wrap:anywhere}
-#message a{display:inline-block;margin-top:12px;padding:13px 22px;background:#ddd;color:#000;border-radius:7px;font-weight:900;text-decoration:none}
-#card{background:linear-gradient(135deg,#050505,#292929,#080808);border:2px solid #aaa;border-radius:14px;padding:22px;color:white;box-shadow:inset 0 0 25px #ffffff15;margin-top:20px}
-.cardhead{display:flex;align-items:center;gap:14px;border-bottom:1px solid #777;padding-bottom:15px}
-.cardhead img{width:70px;height:70px;object-fit:contain}
-.cardbrand{font-size:17px;font-weight:900}
-.cardtitle{font-size:10px;color:#aaa;margin-top:5px}
-.cardinfo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
-.info small{display:block;color:#999;font-size:10px;margin-bottom:6px}
-.info strong{font-size:14px;overflow-wrap:anywhere}
-.cardfooter{text-align:center;border-top:1px solid #777;margin-top:22px;padding-top:14px;color:#aaa;font-size:10px;letter-spacing:2px}
-footer{text-align:center;color:#777;font-size:11px;padding:30px}
-@media(max-width:500px){.brand{font-size:21px}main{padding:12px}}
+#message{text-align:center;font-size:14px;overflow-wrap:anywhere}
+
+#card{padding:3px;border-radius:18px;background:linear-gradient(135deg,#fff,#5c6168 25%,#e8ebee 50%,#484c52 75%,#fff)}
+.face{background:linear-gradient(155deg,#1c1e22,#050506 55%,#16181b);border-radius:15px;padding:18px}
+.cardhead{display:flex;align-items:center;gap:12px}
+.cardhead img{width:52px;height:52px;object-fit:contain}
+.cardbrand{font-size:17px;font-weight:700}
+.cardtitle{font-size:12px;color:#a9afb6}
+.face .chrome-line{margin:14px 0}
+.identity{display:flex;align-items:center;gap:14px}
+.avatar{width:92px;height:92px;flex:none}
+.identity strong{display:block;font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+.identity span{display:block;font-size:14px;color:#c3c7cc;margin-top:4px;overflow-wrap:anywhere}
+.identity div{min-width:0}
+.cardinfo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.info small{display:block;color:#8f959c;font-size:11px;margin-bottom:3px}
+.info strong{font-size:15px;overflow-wrap:anywhere}
+.cardfooter{text-align:center;color:#a9afb6;font-size:11px;letter-spacing:1px}
+footer{text-align:center;color:#777;font-size:12px;padding:28px}
 </style>
 </head>
-
 <body>
 <header>
  <img src="apex-logo.jpg" class="logo" alt="APEX Logo">
  <div class="brand">APEX CPM OFFICIAL</div>
- <div class="sub">OFFICIAL CPM COMMUNITY</div>
+ <div class="sub">Official CPM community</div>
 </header>
+<div class="chrome-line"></div>
 
 <main>
-<h1>MEMBER REGISTRATION</h1>
-<p class="desc">JOIN THE APEX COMMUNITY</p>
-
+<h1>Member registration</h1>
 <form id="register" class="panel">
- <label>1. FULL NAME *</label>
+ <label for="player">Full name</label>
  <input id="player" required maxlength="60" placeholder="Enter your full name">
 
- <label>2. AGE *</label>
+ <label for="age">Age</label>
  <input id="age" type="number" min="1" max="120" required placeholder="Enter your age">
 
- <label>3. GENDER *</label>
+ <label for="gender">Gender</label>
  <select id="gender" required>
   <option value="">Select gender</option>
   <option>Male</option>
@@ -68,95 +72,83 @@ footer{text-align:center;color:#777;font-size:11px;padding:30px}
   <option>Other</option>
  </select>
 
- <label>4. TELEGRAM USERNAME *</label>
+ <label for="telegram">Telegram username</label>
  <input id="telegram" required placeholder="@username">
 
- <label>5. CPM PLAYER ID *</label>
+ <label for="cpmid">CPM player ID</label>
  <input id="cpmid" required maxlength="40" placeholder="Enter your CPM ID">
 
- <label>6. PLAYER STATUS *</label>
+ <label>Player status</label>
  <div class="status">
   <label><input type="radio" name="status" value="New Player" required> New Player</label>
   <label><input type="radio" name="status" value="Existing Player" required> Existing Player</label>
  </div>
 
- <button type="submit" id="submitBtn">GENERATE MY APEX ID CARD</button>
- <p id="message"></p>
+ <button type="submit" id="submitBtn">Submit</button>
+ <div id="message" aria-live="polite"></div>
 </form>
 
-<section class="panel">
- <h3 style="text-align:center;letter-spacing:2px">OFFICIAL APEX PLAYER CARD</h3>
-
- <div id="card">
+<h2>Your player card</h2>
+<div id="card">
+ <div class="face">
   <div class="cardhead">
    <img src="apex-logo.jpg" alt="APEX Logo">
    <div>
     <div class="cardbrand">APEX CPM OFFICIAL</div>
-    <div class="cardtitle">OFFICIAL PLAYER PASS</div>
+    <div class="cardtitle">Official player pass</div>
+   </div>
+  </div>
+  <div class="chrome-line"></div>
+
+  <div class="identity">
+   <img class="avatar" alt="APEX avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23777d84'/%3E%3Cstop offset='1' stop-color='%23e8ebee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 2L92 26V74L50 98L8 74V26Z' fill='%23000' stroke='url(%23c)' stroke-width='4'/%3E%3Cpath d='M25 55C25 32 37 22 52 22C68 22 77 36 77 55L72 74H58L50 65L42 74H30Z' fill='url(%23c)'/%3E%3Cpath d='M31 46H72L68 58H37Z' fill='%23000'/%3E%3C/svg%3E">
+   <div>
+    <strong id="cplayer">Your Name</strong>
+    <span id="ctelegram">--</span>
+    <span id="regno">Player registration</span>
    </div>
   </div>
 
-  <h2 style="letter-spacing:3px">APEX PLAYER CARD</h2>
-  <p style="font-size:11px;color:#aaa" id="regno">APEX • PLAYER REGISTRATION</p>
-
   <div class="cardinfo">
-   <div class="info"><small>MEMBER NUMBER</small><strong id="cmember">Pending</strong></div>
-   <div class="info"><small>JOIN DATE</small><strong id="cdate">--</strong></div>
-   <div class="info"><small>PLAYER NAME</small><strong id="cplayer">Your Name</strong></div>
-   <div class="info"><small>AGE</small><strong id="cage">--</strong></div>
-   <div class="info"><small>GENDER</small><strong id="cgender">--</strong></div>
-   <div class="info"><small>TELEGRAM</small><strong id="ctelegram">--</strong></div>
-   <div class="info"><small>CPM GAME ID</small><strong id="ccpmid">--</strong></div>
-   <div class="info"><small>PLAYER STATUS</small><strong id="cstatus">--</strong></div>
+   <div class="info"><small>CPM game ID</small><strong id="ccpmid">--</strong></div>
+   <div class="info"><small>Player status</small><strong id="cstatus">--</strong></div>
+   <div class="info"><small>Age</small><strong id="cage">--</strong></div>
+   <div class="info"><small>Gender</small><strong id="cgender">--</strong></div>
+   <div class="info"><small>Member number</small><strong id="cmember">Pending</strong></div>
+   <div class="info"><small>Join date</small><strong id="cdate">--</strong></div>
   </div>
 
-  <div class="cardfooter">APEX CPM OFFICIAL • CAMBODIA</div>
+  <div class="chrome-line"></div>
+  <div class="cardfooter">APEX CPM OFFICIAL, CAMBODIA</div>
  </div>
-
- <button type="button" id="downloadBtn">DOWNLOAD PLAYER CARD PNG</button>
-</section>
+</div>
+<button type="button" id="downloadBtn">Download card as PNG</button>
 </main>
 
 <footer>APEX CPM OFFICIAL © 2027</footer>
 
 <script>
-const WORKER_URL =
-"https://icy-morning-800d.apexcpmofficial.workers.dev";
+const WORKER_URL = "https://icy-morning-800d.apexcpmofficial.workers.dev";
 
-const form = document.getElementById("register");
-const message = document.getElementById("message");
-const submitBtn = document.getElementById("submitBtn");
-
+const $ = id => document.getElementById(id);
+const form = $("register");
+const message = $("message");
+const submitBtn = $("submitBtn");
 let memberNumber = "";
 let joinDate = "";
 
+const status = () => form.querySelector('[name="status"]:checked')?.value || "";
+
 function updateCard(){
- document.getElementById("cplayer").textContent =
-  document.getElementById("player").value || "Your Name";
-
- document.getElementById("cage").textContent =
-  document.getElementById("age").value || "--";
-
- document.getElementById("cgender").textContent =
-  document.getElementById("gender").value || "--";
-
- document.getElementById("ctelegram").textContent =
-  document.getElementById("telegram").value || "--";
-
- document.getElementById("ccpmid").textContent =
-  document.getElementById("cpmid").value || "--";
-
- document.getElementById("cstatus").textContent =
-  form.querySelector('[name="status"]:checked')?.value || "--";
-
- document.getElementById("cmember").textContent =
-  memberNumber || "Pending";
-
- document.getElementById("cdate").textContent =
-  joinDate || "--";
-
- document.getElementById("regno").textContent =
-  memberNumber ? "APEX • " + memberNumber : "APEX • PLAYER REGISTRATION";
+ $("cplayer").textContent = $("player").value || "Your Name";
+ $("cage").textContent = $("age").value || "--";
+ $("cgender").textContent = $("gender").value || "--";
+ $("ctelegram").textContent = $("telegram").value || "--";
+ $("ccpmid").textContent = $("cpmid").value || "--";
+ $("cstatus").textContent = status() || "--";
+ $("cmember").textContent = memberNumber || "Pending";
+ $("cdate").textContent = joinDate || "--";
+ $("regno").textContent = memberNumber || "Player registration";
 }
 
 form.addEventListener("input", updateCard);
@@ -164,13 +156,10 @@ form.addEventListener("change", updateCard);
 
 async function generateCard(){
  await document.fonts.ready;
- return html2canvas(document.getElementById("card"), {
-  backgroundColor:"#080808",
-  scale:2
- });
+ return html2canvas($("card"), {backgroundColor:"#000000", scale:2});
 }
 
-document.getElementById("downloadBtn").addEventListener("click", async()=>{
+$("downloadBtn").addEventListener("click", async () => {
  try{
   updateCard();
   const canvas = await generateCard();
@@ -179,76 +168,53 @@ document.getElementById("downloadBtn").addEventListener("click", async()=>{
   link.href = canvas.toDataURL("image/png");
   link.click();
  }catch(error){
-  alert("Could not generate player card.");
+  alert("Could not make the card image. Please take a screenshot instead.");
  }
 });
 
-form.addEventListener("submit", async(e)=>{
+form.addEventListener("submit", async e => {
  e.preventDefault();
-
  submitBtn.disabled = true;
- message.textContent = "Generating your APEX ID card...";
+ message.textContent = "Submitting...";
 
  try{
-  const date = new Date();
-  joinDate = date.toLocaleDateString("en-GB");
+  joinDate = new Date().toLocaleDateString("en-GB");
   memberNumber = "APX-" + crypto.randomUUID().replaceAll("-","").slice(0,8).toUpperCase();
-
   updateCard();
 
   const canvas = await generateCard();
-  const cardImage = canvas.toDataURL("image/png");
-
   const data = {
-   playerName: document.getElementById("player").value.trim(),
-   age: document.getElementById("age").value,
-   gender: document.getElementById("gender").value,
-   telegramUsername: document.getElementById("telegram").value.trim(),
-   cpmId: document.getElementById("cpmid").value.trim(),
+   playerName: $("player").value.trim(),
+   age: $("age").value,
+   gender: $("gender").value,
+   telegramUsername: $("telegram").value.trim(),
+   cpmId: $("cpmid").value.trim(),
    memberNumber,
    joinDate,
-   status: form.querySelector('[name="status"]:checked')?.value || "",
-   cardImage
+   status: status(),
+   cardImage: canvas.toDataURL("image/png")
   };
 
   message.textContent = "Sending your card to APEX for review...";
-
   const response = await fetch(WORKER_URL + "/register", {
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify(data)
   });
-
   const result = await response.json();
 
-  if (!response.ok || !result.success) {
-   throw new Error(result.message || "Registration failed");
-  }
+  if (!response.ok || !result.success) throw new Error(result.message || "Registration failed");
+  if (!result.connectUrl) throw new Error("Telegram connection link missing.");
 
-  message.textContent = "Registration submitted! Opening Telegram...";
-
-  if (!result.connectUrl) {
-   throw new Error("Telegram connection link missing.");
-  }
-
-  const telegramWindow = window.open(result.connectUrl, "_blank");
-
-  if (!telegramWindow) {
-   message.textContent =
-    "Registration submitted! Please use this link to connect Telegram: ";
-
-   const link = document.createElement("a");
-   link.href = result.connectUrl;
-   link.textContent = "OPEN TELEGRAM";
-   link.target = "_blank";
-   link.rel = "noopener noreferrer";
-
-   message.appendChild(link);
-  }
-
+  message.textContent = "Opening Telegram. Press Start in the bot. If it did not open, tap the button below.";
+  const link = document.createElement("a");
+  link.href = result.connectUrl;
+  link.textContent = "Open Telegram bot";
+  link.className = "tg";
+  message.appendChild(link);
+  window.location.href = result.connectUrl;
  }catch(error){
-  message.textContent =
-   "Could not submit registration. Please try again.";
+  message.textContent = "Could not send your registration. Check your internet and try again.";
   console.error(error);
  }finally{
   submitBtn.disabled = false;
