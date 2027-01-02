@@ -49,6 +49,8 @@ button,.tg{display:block;width:100%;min-height:48px;padding:14px 18px;margin-top
 button:hover,.tg:hover{filter:brightness(1.12);box-shadow:0 0 22px rgba(190,208,255,.22)}
 button:disabled{opacity:.55;cursor:wait}
 button:focus-visible,.tg:focus-visible{outline:2px solid white;outline-offset:4px}
+.sound-toggle{position:fixed;z-index:10;right:12px;top:12px;width:auto;min-height:37px;margin:0;padding:9px 12px;clip-path:none;border:1px solid #747d8d;background:rgba(7,9,13,.82);color:#e8edf7;font:600 10px 'Orbitron',Arial,sans-serif;letter-spacing:.5px;backdrop-filter:blur(10px)}
+.sound-toggle[aria-pressed="false"]{color:#9299a5;border-color:#414650}
 #message{text-align:center;font-size:14px;overflow-wrap:anywhere;line-height:1.5;margin-top:12px}
 #card{padding:2px}
 .face{background:radial-gradient(ellipse at 50% 0%,#151a24 0%,#030405 50%);padding:18px}
@@ -94,7 +96,7 @@ input:focus,select:focus{border-color:var(--ice);box-shadow:0 0 20px rgba(169,19
 #card{background:linear-gradient(135deg,var(--ice),#3a3f49 30%,var(--silver) 50%,#3a3f49 70%,var(--ice));box-shadow:0 0 40px rgba(169,197,255,.35)}
 .reveal{opacity:0;translate:0 28px;transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.shown{opacity:1;translate:0 0}
-button,.tg{background:linear-gradient(165deg,#fff,var(--silver) 45%,var(--ice))}
+button:not(.sound-toggle),.tg{background:linear-gradient(165deg,#fff,var(--silver) 45%,var(--ice))}
 button,.tg,.status label{transition:transform .35s cubic-bezier(.2,1.6,.4,1),box-shadow .3s,filter .3s}
 button:active,.tg:active,.status label:active{transform:scale(.94)}
 button:disabled{animation:pulse 1s ease-in-out infinite alternate}
@@ -108,7 +110,7 @@ button:disabled{animation:pulse 1s ease-in-out infinite alternate}
 #count{text-align:center;font:900 44px 'Orbitron',Arial,sans-serif;color:#A9C5FF;text-shadow:0 0 22px #A9C5FF;margin-top:16px}
 #count:empty{display:none}
 #count small{display:block;font:600 14px 'Rajdhani',Arial,sans-serif;color:#C8CDD6;text-shadow:none}
-button,.tg{clip-path:none;border-radius:10px}
+button,.tg,.sound-toggle{clip-path:none;border-radius:10px}
 
 /* ===== APEX midnight blue + electric cyan theme ===== */
 :root{--obsidian:#070b13;--silver:#f2f7fc;--muted:#9db1c7;--line:rgba(48,166,255,.28);--panel:rgba(12,20,33,.96);--ice:#45c9ff;--gold:#45c9ff}
@@ -130,9 +132,11 @@ input:focus,select:focus{border-color:#35c5ff;box-shadow:0 0 0 3px rgba(53,197,2
 .status label{border:1px solid rgba(64,165,235,.25);border-radius:11px;background:rgba(0,0,0,.22);line-height:1.5}
 .status label:has(input:checked){border-color:#35c5ff;background:rgba(35,170,255,.10);box-shadow:0 0 17px rgba(53,197,255,.14)}
 .status input{accent-color:#35c5ff}
-button,.tg{background:linear-gradient(135deg,#65dcff 0%,#169fe8 52%,#1260ad 100%);color:#04111d;border-radius:12px;min-height:52px;box-shadow:0 8px 24px rgba(25,160,240,.17);letter-spacing:.25px;font-family:'Inter','Battambang',sans-serif}
+button:not(.sound-toggle),.tg{background:linear-gradient(135deg,#65dcff 0%,#169fe8 52%,#1260ad 100%);color:#04111d;border-radius:12px;min-height:52px;box-shadow:0 8px 24px rgba(25,160,240,.17);letter-spacing:.25px;font-family:'Inter','Battambang',sans-serif}
 button:hover,.tg:hover{filter:brightness(1.08);box-shadow:0 0 25px rgba(35,183,255,.28)}
 button:active,.tg:active,.status label:active{transform:scale(.975)}
+.sound-toggle{border:1px solid rgba(53,197,255,.45);border-radius:999px;background:rgba(7,14,24,.94);color:#a8e8ff;max-width:calc(100vw - 24px);font-size:9px}
+.sound-toggle[aria-pressed="false"]{color:#9aaabd;border-color:#435366}
 #message{color:#b9eaff}
 #card{border-radius:17px;background:linear-gradient(135deg,#29bfff,#123e68 30%,#c6f3ff 50%,#123e68 70%,#29bfff);box-shadow:0 0 32px rgba(35,183,255,.16)}
 .face{border-radius:15px;background:radial-gradient(ellipse at 50% 0%,#183756 0%,#080d16 58%)}
@@ -150,17 +154,6 @@ footer{color:#91a8bf}footer span{color:#45c9ff}
 @media(max-width:420px){.sub{font-size:9px;letter-spacing:1.3px}.km-inline{font-size:10px}.status label{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.ambient,.logo,.chrome-line:after{animation:none!important}}
 
-
-/* ===== Cosmic black-hole + spaceship background ===== */
-.cosmic-art{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;opacity:.94}
-.cosmic-art .hole{transform-origin:78% 27%;animation:holePulse 8s ease-in-out infinite;filter:drop-shadow(0 0 28px rgba(38,155,255,.72))}
-.cosmic-art .ship{transform-origin:center;animation:shipCruise 24s ease-in-out infinite alternate}
-.cosmic-art .trail{animation:trailPulse 2.8s ease-in-out infinite alternate}
-@keyframes holePulse{0%,100%{opacity:.78;filter:drop-shadow(0 0 10px #3c8dff)}50%{opacity:1;filter:drop-shadow(0 0 24px #27cfff)}}
-@keyframes shipCruise{from{transform:translate(0,0) rotate(-8deg)}to{transform:translate(34px,22px) rotate(-3deg)}}
-@keyframes trailPulse{from{opacity:.22}to{opacity:.75}}
-@media(max-width:600px){.cosmic-art{opacity:.72}.cosmic-art .hole{transform-origin:82% 20%;transform:scale(1.12)}.cosmic-art .ship{transform-origin:center}}
-@media(prefers-reduced-motion:reduce){.cosmic-art *{animation:none!important}}
 
 /* ===== Galaxy glow + iPhone-style liquid glass upgrade ===== */
 :root{--glass-line:rgba(190,224,255,.24);--glass-fill:rgba(15,28,52,.40);--ice:#83d8ff}
@@ -189,10 +182,11 @@ input::placeholder{color:#91a9c8}
 input:focus,select:focus{border-color:rgba(120,207,255,.9);box-shadow:0 0 0 3px rgba(83,174,255,.12),0 0 24px rgba(79,175,255,.24)}
 .status label{border:1px solid rgba(185,218,255,.20);border-radius:15px;background:rgba(10,25,48,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .status label:has(input:checked){background:linear-gradient(135deg,rgba(74,155,255,.28),rgba(69,220,255,.10));border-color:rgba(130,210,255,.72);box-shadow:0 0 24px rgba(77,177,255,.22),inset 0 1px 0 rgba(255,255,255,.12)}
-button,.tg{border:1px solid rgba(205,239,255,.58);border-radius:17px;background:linear-gradient(135deg,rgba(144,213,255,.92),rgba(73,142,255,.88) 48%,rgba(91,225,255,.86));color:#06152c;box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 10px 28px rgba(39,135,255,.24),0 0 25px rgba(62,178,255,.16);text-shadow:0 1px rgba(255,255,255,.28);position:relative;overflow:hidden}
-button:after{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(28deg);background:rgba(255,255,255,.35);filter:blur(8px);transition:left .65s ease}
-button:hover:after{left:125%}
+button:not(.sound-toggle),.tg{border:1px solid rgba(205,239,255,.58);border-radius:17px;background:linear-gradient(135deg,rgba(144,213,255,.92),rgba(73,142,255,.88) 48%,rgba(91,225,255,.86));color:#06152c;box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 10px 28px rgba(39,135,255,.24),0 0 25px rgba(62,178,255,.16);text-shadow:0 1px rgba(255,255,255,.28);position:relative;overflow:hidden}
+button:not(.sound-toggle):after{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(28deg);background:rgba(255,255,255,.35);filter:blur(8px);transition:left .65s ease}
+button:not(.sound-toggle):hover:after{left:125%}
 button:active,.tg:active,.status label:active{transform:scale(.965);filter:brightness(1.12)}
+.sound-toggle{border:1px solid rgba(190,225,255,.30);border-radius:999px;background:rgba(12,27,52,.48);color:#e9f6ff;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 25px rgba(0,0,0,.2)}
 #card{border-radius:25px;overflow:hidden;background:linear-gradient(135deg,rgba(128,205,255,.8),rgba(81,112,210,.55) 35%,rgba(20,32,62,.8) 70%,rgba(125,223,255,.7));box-shadow:0 0 45px rgba(83,161,255,.24);padding:1px}
 .face{border-radius:24px;background:linear-gradient(145deg,rgba(13,28,53,.94),rgba(4,10,23,.96));backdrop-filter:blur(24px)}
 .ripple{width:18px;height:18px;border:1.5px solid rgba(170,226,255,.95);background:radial-gradient(circle,rgba(143,216,255,.28),transparent 70%);box-shadow:0 0 18px rgba(103,195,255,.8),inset 0 0 12px rgba(160,225,255,.25);animation:rippleOut .72s cubic-bezier(.15,.65,.3,1) forwards}
@@ -241,55 +235,36 @@ footer{color:#9bb1d0}
 @keyframes apexWaterRing{0%{transform:scale(.5);opacity:.55}100%{transform:scale(2.1);opacity:0}}
 </style>
 
-<style id="apex-liquid-glass-finish">
-/* APEX Liquid Glass finish: translucent layered surfaces with soft refraction */
-:root{--lg-edge:rgba(220,244,255,.34);--lg-glow:rgba(78,190,255,.20)}
-.panel{isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(123,183,255,.075) 32%,rgba(7,21,45,.48) 72%,rgba(255,255,255,.055));border:1px solid var(--lg-edge);border-top-color:rgba(255,255,255,.62);border-radius:30px;backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(170,220,255,.12),0 24px 65px rgba(0,0,0,.34),0 0 34px var(--lg-glow)}
-.panel:after{z-index:-1;background:linear-gradient(128deg,rgba(255,255,255,.16),transparent 24%,transparent 68%,rgba(98,195,255,.12)),radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.13),transparent 44%)}
-input,select{border:1px solid rgba(208,235,255,.28);border-top-color:rgba(255,255,255,.42);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(11,30,58,.46));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -8px 18px rgba(0,0,0,.12),0 8px 22px rgba(0,0,0,.12);backdrop-filter:blur(20px) saturate(175%);-webkit-backdrop-filter:blur(20px) saturate(175%)}
-.status label{border:1px solid rgba(208,235,255,.26);border-top-color:rgba(255,255,255,.4);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(13,33,62,.34));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px rgba(0,0,0,.12)}
-button,.tg{border:1px solid rgba(230,248,255,.72);border-top-color:rgba(255,255,255,.94);border-radius:19px;background:linear-gradient(145deg,rgba(226,248,255,.92),rgba(112,192,255,.78) 46%,rgba(76,157,240,.76));color:#071a30;box-shadow:inset 0 1px 0 rgba(255,255,255,.86),inset 0 -1px 0 rgba(27,105,173,.20),0 12px 30px rgba(33,142,225,.22),0 0 24px rgba(83,196,255,.15);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%)}
-button:before,.tg:before{content:"";position:absolute;inset:1px;border-radius:17px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.24),transparent 35%,transparent 70%,rgba(255,255,255,.12))}
-#card{border:1px solid rgba(230,247,255,.58);background:linear-gradient(135deg,rgba(226,248,255,.76),rgba(100,177,255,.30),rgba(255,255,255,.58));box-shadow:0 20px 60px rgba(32,119,205,.24),0 0 32px rgba(91,194,255,.16)}
-#card .face{background:linear-gradient(145deg,rgba(30,62,101,.78),rgba(7,20,43,.82) 58%,rgba(20,55,86,.76));border-color:rgba(230,246,255,.28);backdrop-filter:blur(36px) saturate(185%);-webkit-backdrop-filter:blur(36px) saturate(185%)}
-#card .identity{background:linear-gradient(130deg,rgba(255,255,255,.14),rgba(255,255,255,.035));border-color:rgba(230,245,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 25px rgba(0,0,0,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.logo{filter:drop-shadow(0 8px 22px rgba(70,190,255,.32))}
-@media(hover:hover){.panel:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 28px 75px rgba(0,0,0,.38),0 0 42px rgba(78,190,255,.22)}}
-@media(prefers-reduced-motion:reduce){.panel,.logo,button,.tg{transition:none!important}}
+<style id="apex-independent-glass-logos">
+/* Main-site logo: its own asset and glass-like edge glow */
+header .logo{
+  background:transparent!important;
+  mix-blend-mode:normal!important;
+  filter:drop-shadow(0 0 5px rgba(150,225,255,.48))
+         drop-shadow(0 0 16px rgba(35,183,255,.28))
+         brightness(1.08) saturate(1.12);
+}
+/* ID-card logo: independent image, separate glass treatment */
+#card .cardhead img.id-card-logo{
+  background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(110,190,255,.07))!important;
+  border:1px solid rgba(190,230,255,.42)!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.42),
+             0 0 10px rgba(60,185,255,.24),
+             0 0 20px rgba(60,185,255,.12)!important;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:5px!important;
+  object-fit:contain;
+}
 </style>
-
 </head>
 <body>
 <div class="bg-wash"></div><div class="ambient one"></div><div class="ambient two"></div>
-<svg class="cosmic-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <defs>
-  <radialGradient id="holeCore"><stop offset="0" stop-color="#000"/><stop offset=".58" stop-color="#01020a"/><stop offset=".76" stop-color="#071020"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-  <linearGradient id="accretion" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7f4ff"/><stop offset=".25" stop-color="#39c8ff"/><stop offset=".58" stop-color="#6478ff"/><stop offset="1" stop-color="#bd72ff"/></linearGradient>
-  <linearGradient id="shipMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fdff"/><stop offset=".42" stop-color="#72cfff"/><stop offset="1" stop-color="#244c91"/></linearGradient>
-  <filter id="blurGlow"><feGaussianBlur stdDeviation="12"/></filter>
- </defs>
- <g class="hole" transform="translate(1120 220)">
-  <ellipse rx="205" ry="66" fill="none" stroke="#2c8fff" stroke-width="30" opacity=".22" filter="url(#blurGlow)"/>
-  <ellipse rx="178" ry="57" fill="none" stroke="url(#accretion)" stroke-width="12" transform="rotate(-18)" opacity=".95"/>
-  <ellipse rx="150" ry="47" fill="none" stroke="#e1faff" stroke-width="3" transform="rotate(-18)" opacity=".8"/>
-  <circle r="112" fill="url(#holeCore)"/>
-  <ellipse rx="112" ry="35" fill="#000" stroke="#80dfff" stroke-width="2" opacity=".9"/>
-  <path d="M-170 0 Q0 -80 170 0" fill="none" stroke="#70dfff" stroke-width="2" opacity=".6"/>
- </g>
- <g class="ship" transform="translate(250 265)">
-  <path class="trail" d="M-12 0 L-145 42 L-32 15Z" fill="#45caff" opacity=".5" filter="url(#blurGlow)"/>
-  <path d="M-55 0 L-18 -17 L48 -8 L78 0 L48 8 L-18 17Z" fill="url(#shipMetal)" stroke="#d6f7ff" stroke-width="2"/>
-  <path d="M-10 -13 L14 -39 L31 -12 M-10 13 L14 39 L31 12" fill="#357fc0" stroke="#9deaff" stroke-width="2"/>
-  <path d="M24 -7 L48 0 L24 7Z" fill="#fff" opacity=".9"/>
-  <circle cx="-15" cy="0" r="5" fill="#baf5ff"/>
-  <path d="M-52 0 L-115 0" stroke="#66d8ff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
- </g>
- <g fill="#d7f4ff"><circle cx="170" cy="130" r="2"/><circle cx="490" cy="180" r="1.5"/><circle cx="780" cy="90" r="2"/><circle cx="1330" cy="470" r="1.6"/><circle cx="930" cy="680" r="1.5"/><circle cx="360" cy="720" r="2"/></g>
-</svg>
 <div class="scanlines"></div><canvas id="fx-bg" aria-hidden="true"></canvas>
+<button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Turn sound off">SOUND: ON · សំឡេងបើក</button>
 
 <header>
- <img src="apex-logo.jpg" class="logo" alt="APEX logo">
+ <img src="apex-logo.png" class="logo" alt="APEX glass logo">
  <div class="sub">CPM OFFICIAL COMMUNITY <span class="km-inline">សហគមន៍ផ្លូវការ</span></div>
 </header>
 <div class="chrome-line"></div>
@@ -332,7 +307,7 @@ button:before,.tg:before{content:"";position:absolute;inset:1px;border-radius:17
 <div id="card">
  <div class="face">
   <div class="cardhead">
-   <img src="apex-logo.jpg" alt="APEX logo">
+   <img src="id-apex-logo.png" class="id-card-logo" alt="APEX ID glass logo">
    <div class="cardbrand">CPM OFFICIAL</div>
    <div class="cardtitle">Official Player Pass · ប័ណ្ណសម្គាល់អ្នកលេងផ្លូវការ</div>
   </div>
@@ -388,6 +363,38 @@ button:before,.tg:before{content:"";position:absolute;inset:1px;border-radius:17
  }
  addEventListener("resize",resize,{passive:true});resize();draw();
 })();
+
+/* Synthesized UI sounds: no audio files or autoplay required. */
+let soundEnabled=true,audioCtx=null;
+function playClick(kind="click"){
+ if(!soundEnabled)return;
+ try{
+  audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const now=audioCtx.currentTime;
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  const filter=audioCtx.createBiquadFilter();
+  osc.type="sine";osc.frequency.setValueAtTime(kind==="submit"?660:kind==="download"?820:520,now);
+  osc.frequency.exponentialRampToValueAtTime(kind==="submit"?1040:kind==="download"?1250:760,now+.075);
+  filter.type="lowpass";filter.frequency.value=2600;
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.075,now+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.16);
+  osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
+  osc.start(now);osc.stop(now+.17);
+ }catch(err){/* Audio is optional; registration must still work. */}
+}
+const soundToggle=document.getElementById("soundToggle");
+soundToggle.addEventListener("click",()=>{
+ soundEnabled=!soundEnabled;
+ soundToggle.textContent=soundEnabled?"SOUND: ON · សំឡេងបើក":"SOUND: OFF · សំឡេងបិទ";
+ soundToggle.setAttribute("aria-pressed",String(soundEnabled));
+ soundToggle.setAttribute("aria-label",soundEnabled?"Turn sound off":"Turn sound on");
+ if(soundEnabled)playClick();
+});
+document.addEventListener("click",e=>{
+ const target=e.target.closest("button,.tg,.status label");
+ if(target&&target!==soundToggle&&!target.disabled)playClick(target.id==="submitBtn"?"submit":target.id==="downloadBtn"?"download":"click");
+});
 
 /* Ripple on every tap, and a light that follows your finger */
 const spot=document.createElement("div");
