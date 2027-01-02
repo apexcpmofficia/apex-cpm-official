@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050608">
 <title>APEX CPM OFFICIAL</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
 :root{--silver:#dfe4ee;--muted:#9299a5;--line:#444b57;--panel:rgba(9,11,15,.88);--blueglow:rgba(157,184,255,.20)}
@@ -108,81 +108,125 @@ button:disabled{animation:pulse 1s ease-in-out infinite alternate}
 #count:empty{display:none}
 #count small{display:block;font:600 14px 'Rajdhani',Arial,sans-serif;color:#C8CDD6;text-shadow:none}
 button,.tg,.sound-toggle{clip-path:none;border-radius:10px}
+
+/* ===== APEX midnight blue + electric cyan theme ===== */
+:root{--obsidian:#070b13;--silver:#f2f7fc;--muted:#9db1c7;--line:rgba(48,166,255,.28);--panel:rgba(12,20,33,.96);--ice:#45c9ff;--gold:#45c9ff}
+body{background:#070b13;color:#f2f7fc;font-family:'Inter','Battambang',Arial,sans-serif}
+.bg-wash{background:radial-gradient(ellipse at 50% -10%,#102c4b 0%,#080f1b 48%,#050810 100%)}
+.ambient{background:#087bd4;opacity:.14;filter:blur(105px)}.ambient.two{background:#00d5ed;opacity:.09}
+#fx-bg{filter:drop-shadow(0 0 5px rgba(45,190,255,.35))}
+.scanlines{opacity:.08;background:linear-gradient(rgba(35,151,255,.10) 1px,transparent 1px) 0 0/54px 54px,linear-gradient(90deg,rgba(35,151,255,.08) 1px,transparent 1px) 0 0/54px 54px}
+.logo{filter:drop-shadow(0 0 15px rgba(35,183,255,.25))}
+.sub{color:#8bdcff;letter-spacing:2px}
+.chrome-line{background:linear-gradient(90deg,transparent,#20bfff,transparent);box-shadow:0 0 13px rgba(32,191,255,.35)}
+h1,h2{color:#eff8ff;text-shadow:0 0 18px rgba(32,191,255,.14);line-height:1.5}
+.panel{background:linear-gradient(145deg,rgba(17,29,47,.97),rgba(7,13,23,.98) 70%);border:1px solid rgba(48,166,255,.25);border-top:2px solid #24baff;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.42),0 0 26px rgba(32,160,255,.06)}
+.panel:before{background:linear-gradient(90deg,transparent,#7ce2ff,transparent)}
+label{color:#dcecff;line-height:1.65}
+input,select{border:1px solid rgba(64,165,235,.28);border-radius:11px;background:rgba(3,9,18,.78);color:#fff;min-height:49px;padding:12px 14px;font-family:'Inter','Battambang',sans-serif}
+input::placeholder{color:#8298ae}
+input:focus,select:focus{border-color:#35c5ff;box-shadow:0 0 0 3px rgba(53,197,255,.12),0 0 18px rgba(53,197,255,.13)}
+.status label{border:1px solid rgba(64,165,235,.25);border-radius:11px;background:rgba(0,0,0,.22);line-height:1.5}
+.status label:has(input:checked){border-color:#35c5ff;background:rgba(35,170,255,.10);box-shadow:0 0 17px rgba(53,197,255,.14)}
+.status input{accent-color:#35c5ff}
+button:not(.sound-toggle),.tg{background:linear-gradient(135deg,#65dcff 0%,#169fe8 52%,#1260ad 100%);color:#04111d;border-radius:12px;min-height:52px;box-shadow:0 8px 24px rgba(25,160,240,.17);letter-spacing:.25px;font-family:'Inter','Battambang',sans-serif}
+button:hover,.tg:hover{filter:brightness(1.08);box-shadow:0 0 25px rgba(35,183,255,.28)}
+button:active,.tg:active,.status label:active{transform:scale(.975)}
+.sound-toggle{border:1px solid rgba(53,197,255,.45);border-radius:999px;background:rgba(7,14,24,.94);color:#a8e8ff;max-width:calc(100vw - 24px);font-size:9px}
+.sound-toggle[aria-pressed="false"]{color:#9aaabd;border-color:#435366}
+#message{color:#b9eaff}
+#card{border-radius:17px;background:linear-gradient(135deg,#29bfff,#123e68 30%,#c6f3ff 50%,#123e68 70%,#29bfff);box-shadow:0 0 32px rgba(35,183,255,.16)}
+.face{border-radius:15px;background:radial-gradient(ellipse at 50% 0%,#183756 0%,#080d16 58%)}
+.info small{color:#a9c9e4;line-height:1.65}.cardfooter{color:#9ddfff}
+footer{color:#91a8bf}footer span{color:#45c9ff}
+.km,.km-inline,.km-btn,.km-footer{font-family:'Battambang','Noto Sans Khmer',sans-serif;font-weight:500;letter-spacing:0}
+.km{display:block;color:#8edcff;font-size:12px;line-height:1.75;margin-top:1px}
+.km-inline{display:inline-block;margin-left:6px;color:#8edcff;font-size:11px;letter-spacing:0}
+.km-btn{display:block;font-size:12px;line-height:1.6;margin-top:1px}
+.km-footer{margin-top:7px;color:#9ac8e5;font-size:11px;line-height:1.8}
+.status .km{font-size:11px}.info .km{font-size:10px;margin-top:0}
+.reveal{transition:opacity .65s,translate .65s cubic-bezier(.2,.8,.2,1)}
+.ripple{border:2px solid #45c9ff;box-shadow:0 0 20px rgba(69,201,255,.65)}
+#count{color:#45c9ff;text-shadow:0 0 18px rgba(69,201,255,.45)}
+@media(max-width:420px){.sub{font-size:9px;letter-spacing:1.3px}.km-inline{font-size:10px}.status label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ambient,.logo,.chrome-line:after{animation:none!important}}
+
 </style>
 </head>
 <body>
 <div class="bg-wash"></div><div class="ambient one"></div><div class="ambient two"></div>
 <div class="scanlines"></div><canvas id="fx-bg" aria-hidden="true"></canvas>
-<button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Turn sound off">SOUND: ON</button>
+<button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Turn sound off">SOUND: ON · សំឡេងបើក</button>
 
 <header>
  <img src="apex-logo.jpg" class="logo" alt="APEX logo">
- <div class="sub">CPM OFFICIAL COMMUNITY</div>
+ <div class="sub">CPM OFFICIAL COMMUNITY <span class="km-inline">សហគមន៍ផ្លូវការ</span></div>
 </header>
 <div class="chrome-line"></div>
 
 <main>
-<h1>Member registration</h1>
+<h1>Member Registration <span class="km">ចុះឈ្មោះសមាជិក</span></h1>
 <form id="register" class="panel">
- <label for="player">Full name</label>
+ <label for="player">Full name <span class="km">ឈ្មោះពេញ</span></label>
  <input id="player" required maxlength="60" autocomplete="name" placeholder="Enter your full name">
 
- <label for="age">Age</label>
+ <label for="age">Age <span class="km">អាយុ</span></label>
  <input id="age" type="number" min="1" max="120" required inputmode="numeric" placeholder="Enter your age">
 
- <label for="gender">Gender</label>
+ <label for="gender">Gender <span class="km">ភេទ</span></label>
  <select id="gender" required>
-  <option value="">Select gender</option>
+  <option value="">Select gender / ជ្រើសរើសភេទ</option>
   <option>Male</option><option>Female</option><option>Other</option>
  </select>
 
- <label for="telegram">Telegram username</label>
- <input id="telegram" required maxlength="80" autocomplete="off" placeholder="@username">
+ <label for="gameName">Game Name <span class="km">ឈ្មោះក្នុងហ្គេម</span></label>
+ <input id="gameName" required maxlength="60" autocomplete="off" placeholder="Enter your in-game name">
+ <input id="telegram" type="hidden" value="Not provided">
 
- <label for="cpmid">CPM player ID</label>
+ <label for="cpmid">CPM Player ID <span class="km">លេខសម្គាល់អ្នកលេង CPM</span></label>
  <input id="cpmid" required maxlength="40" autocomplete="off" placeholder="Enter your CPM ID">
 
- <label>Player status</label>
+ <label>Player status <span class="km">ស្ថានភាពអ្នកលេង</span></label>
  <div class="status">
-  <label><input type="radio" name="status" value="New Player" required> New Player</label>
-  <label><input type="radio" name="status" value="Existing Player" required> Existing Player</label>
+  <label><input type="radio" name="status" value="New Player" required> New Player <span class="km">អ្នកលេងថ្មី</span></label>
+  <label><input type="radio" name="status" value="Existing Player" required> Existing Player <span class="km">អ្នកលេងចាស់</span></label>
  </div>
 
- <button type="submit" id="submitBtn">Submit registration</button>
+ <button type="submit" id="submitBtn">Submit Registration <span class="km-btn">ចុះឈ្មោះ</span></button>
  <div id="count" role="timer"></div>
  <div id="message" aria-live="polite"></div>
 </form>
 
-<h2>Your player card</h2>
+<h2>Your Player Card <span class="km">កាតអ្នកលេងរបស់អ្នក</span></h2>
 <div id="card">
  <div class="face">
   <div class="cardhead">
    <img src="apex-logo.jpg" alt="APEX logo">
    <div class="cardbrand">CPM OFFICIAL</div>
-   <div class="cardtitle">Official player pass</div>
+   <div class="cardtitle">Official Player Pass · ប័ណ្ណសម្គាល់អ្នកលេងផ្លូវការ</div>
   </div>
   <div class="chrome-line"></div>
   <div class="identity">
    <img class="avatar" alt="APEX avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23777d84'/%3E%3Cstop offset='1' stop-color='%23e8ebee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 2L92 26V74L50 98L8 74V26Z' fill='%23000' stroke='url(%23c)' stroke-width='4'/%3E%3Cpath d='M25 55C25 32 37 22 52 22C68 22 77 36 77 55L72 74H58L50 65L42 74H30Z' fill='url(%23c)'/%3E%3Cpath d='M31 46H72L68 58H37Z' fill='%23000'/%3E%3C/svg%3E">
    <div>
-    <strong id="cplayer">Your Name</strong><span id="ctelegram">--</span><span id="regno">Player registration</span>
+    <strong id="cplayer">Your Name</strong><span id="ctelegram">Game Name</span><span id="regno">Player registration</span>
    </div>
   </div>
   <div class="cardinfo">
-   <div class="info"><small>CPM game ID</small><strong id="ccpmid">--</strong></div>
-   <div class="info"><small>Player status</small><strong id="cstatus">--</strong></div>
-   <div class="info"><small>Age</small><strong id="cage">--</strong></div>
-   <div class="info"><small>Gender</small><strong id="cgender">--</strong></div>
-   <div class="info"><small>Member number</small><strong id="cmember">Pending</strong></div>
-   <div class="info"><small>Join date</small><strong id="cdate">--</strong></div>
+   <div class="info"><small>CPM Game ID <span class="km">លេខសម្គាល់ CPM</span></small><strong id="ccpmid">--</strong></div>
+   <div class="info"><small>Player Status <span class="km">ស្ថានភាព</span></small><strong id="cstatus">--</strong></div>
+   <div class="info"><small>Age <span class="km">អាយុ</span></small><strong id="cage">--</strong></div>
+   <div class="info"><small>Gender <span class="km">ភេទ</span></small><strong id="cgender">--</strong></div>
+   <div class="info"><small>Member Number <span class="km">លេខសមាជិក</span></small><strong id="cmember">Pending</strong></div>
+   <div class="info"><small>Join Date <span class="km">ថ្ងៃចូលរួម</span></small><strong id="cdate">--</strong></div>
   </div>
   <div class="chrome-line"></div>
-  <div class="cardfooter">APEX CPM OFFICIAL, CAMBODIA</div>
+  <div class="cardfooter">APEX CPM OFFICIAL, CAMBODIA · កម្ពុជា</div>
  </div>
 </div>
-<button type="button" id="downloadBtn">Download card as PNG</button>
+<button type="button" id="downloadBtn">Download Player Card <span class="km-btn">ទាញយកកាត</span></button>
 </main>
-<footer>APEX CPM OFFICIAL <span>© 2027</span></footer>
+<footer>APEX CPM OFFICIAL <span>© 2027</span><div class="km-footer">សហគមន៍អ្នកលេង Car Parking Multiplayer កម្ពុជា</div></footer>
 
 <script>
 /* Ambient chrome particle field */
@@ -229,127 +273,4 @@ function playClick(kind="click"){
   filter.type="lowpass";filter.frequency.value=2600;
   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.075,now+.012);
   gain.gain.exponentialRampToValueAtTime(.0001,now+.16);
-  osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
-  osc.start(now);osc.stop(now+.17);
- }catch(err){/* Audio is optional; registration must still work. */}
-}
-const soundToggle=document.getElementById("soundToggle");
-soundToggle.addEventListener("click",()=>{
- soundEnabled=!soundEnabled;
- soundToggle.textContent="SOUND: "+(soundEnabled?"ON":"OFF");
- soundToggle.setAttribute("aria-pressed",String(soundEnabled));
- soundToggle.setAttribute("aria-label",soundEnabled?"Turn sound off":"Turn sound on");
- if(soundEnabled)playClick();
-});
-document.addEventListener("click",e=>{
- const target=e.target.closest("button,.tg");
- if(target&&target!==soundToggle&&!target.disabled)playClick(target.id==="submitBtn"?"submit":target.id==="downloadBtn"?"download":"click");
-});
-
-/* Ripple on every tap, and a light that follows your finger */
-const spot=document.createElement("div");
-spot.id="spot";
-document.body.appendChild(spot);
-const moveSpot=e=>spot.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
-addEventListener("pointermove",moveSpot,{passive:true});
-document.addEventListener("pointerdown",e=>{
- moveSpot(e);
- const ripple=document.createElement("span");ripple.className="ripple";
- ripple.style.left=e.clientX+"px";ripple.style.top=e.clientY+"px";
- document.body.appendChild(ripple);setTimeout(()=>ripple.remove(),850);
-},{passive:true});
-
-/* Sections glide in (the card is left out so the PNG is never faded) */
-if("IntersectionObserver" in window){
- const io=new IntersectionObserver(list=>list.forEach(i=>{
-  if(i.isIntersecting){i.target.classList.add("shown");io.unobserve(i.target)}
- }));
- document.querySelectorAll("main h1,main h2,.panel").forEach(el=>{el.classList.add("reveal");io.observe(el)});
-}
-
-const WORKER_URL = "https://icy-morning-800d.apexcpmofficial.workers.dev";
-const $ = id => document.getElementById(id);
-const form = $("register"),message = $("message"),submitBtn = $("submitBtn");
-let memberNumber = "",joinDate = "";
-const status = () => form.querySelector('[name="status"]:checked')?.value || "";
-
-function updateCard(){
- $("cplayer").textContent=$("player").value||"Your Name";
- $("cage").textContent=$("age").value||"--";
- $("cgender").textContent=$("gender").value||"--";
- $("ctelegram").textContent=$("telegram").value||"--";
- $("ccpmid").textContent=$("cpmid").value||"--";
- $("cstatus").textContent=status()||"--";
- $("cmember").textContent=memberNumber||"Pending";
- $("cdate").textContent=joinDate||"--";
- $("regno").textContent=memberNumber||"Player registration";
-}
-form.addEventListener("input",updateCard);
-form.addEventListener("change",updateCard);
-
-async function generateCard(){
- await document.fonts.ready;
- return html2canvas($("card"),{backgroundColor:"#000000",scale:2,useCORS:true});
-}
-$("downloadBtn").addEventListener("click",async()=>{
- try{
-  updateCard();const canvas=await generateCard();
-  const link=document.createElement("a");link.download="APEX-PLAYER-CARD.png";
-  link.href=canvas.toDataURL("image/png");link.click();
- }catch(error){
-  alert("Could not make the card image. Please take a screenshot instead.");
-  console.error(error);
- }
-});
-
-let countTimer;
-function startCount(seconds){
- const show=()=>{
-  $("count").innerHTML=seconds>0?seconds+"<small>Sending your ID card...</small>":"...<small>Almost done, please wait</small>";
-  seconds--;
- };
- clearInterval(countTimer);show();countTimer=setInterval(show,1000);
-}
-function stopCount(done){
- clearInterval(countTimer);
- $("count").innerHTML=done?"&#10003;<small>ID card sent</small>":"";
-}
-
-form.addEventListener("submit",async e=>{
- e.preventDefault();
- if(!form.reportValidity())return;
- submitBtn.disabled=true;message.textContent="Submitting...";
- startCount(15);
- try{
-  joinDate=new Date().toLocaleDateString("en-GB");
-  memberNumber="APX-"+crypto.randomUUID().replaceAll("-","").slice(0,8).toUpperCase();
-  updateCard();
-  const canvas=await generateCard();
-  const data={
-   playerName:$("player").value.trim(),age:$("age").value,gender:$("gender").value,
-   telegramUsername:$("telegram").value.trim(),cpmId:$("cpmid").value.trim(),
-   memberNumber,joinDate,status:status(),cardImage:canvas.toDataURL("image/png")
-  };
-  message.textContent="Sending your card to APEX for review...";
-  const response=await fetch(WORKER_URL+"/register",{
-   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)
-  });
-  const result=await response.json();
-  if(!response.ok||!result.success)throw new Error(result.message||"Registration failed");
-  if(!result.connectUrl)throw new Error("Telegram connection link missing.");
-  stopCount(true);
-  message.textContent="Opening Telegram. Press Start in the bot. If it did not open, use the button below.";
-  const link=document.createElement("a");link.href=result.connectUrl;
-  link.textContent="Open Telegram bot";link.className="tg";
-  link.target="_blank";link.rel="noopener noreferrer";message.appendChild(link);
-  setTimeout(()=>{window.location.href=result.connectUrl},1500);
- }catch(error){
-  stopCount(false);
-  message.textContent="Could not send your registration. Check your internet and try again.";
-  console.error(error);
- }finally{submitBtn.disabled=false;}
-});
-updateCard();
-</script>
-</body>
-</html>
+  osc.con
