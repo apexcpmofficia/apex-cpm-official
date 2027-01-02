@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050608">
+<title>APEX CPM OFFICIAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+:root{--silver:#dfe4ee;--muted:#9299a5;--line:#444b57;--panel:rgba(9,11,15,.88);--blueglow:rgba(157,184,255,.20)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:#030405;color:#f3f5f8;font-family:'Rajdhani',Arial,sans-serif;font-size:17px;font-weight:600}
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+#fx-bg{position:fixed;inset:0;z-index:-3;width:100%;height:100%;pointer-events:none}
+.bg-wash{position:fixed;inset:0;z-index:-4;pointer-events:none}
+.scanlines{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.ambient{position:fixed;z-index:-1;pointer-events:none;width:55vw;height:55vw;max-width:700px;max-height:700px;border-radius:50%;filter:blur(85px);animation:ambientDrift 8s ease-in-out infinite alternate}
+.ambient.one{top:-30vw;left:-20vw}
+.ambient.two{right:-35vw;bottom:-30vw;animation-delay:-4s}
+@keyframes ambientDrift{to{transform:translate(14vw,12vh) scale(1.2)}}
+header{position:relative;text-align:center;padding:26px 16px 22px;isolation:isolate}
+header:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(61,73,102,.28),transparent 68%)}
+.logo{display:block;width:min(92vw,540px);height:auto;max-height:260px;object-fit:contain;margin:0 auto;mix-blend-mode:screen;filter:drop-shadow(0 0 12px rgba(210,222,255,.18));animation:logoBreath 4.5s ease-in-out infinite}
+@keyframes logoBreath{50%{filter:brightness(1.13) drop-shadow(0 0 23px rgba(210,222,255,.34))}}
+.sub{margin-top:12px;color:#b7bfcc;font:600 11px 'Orbitron',Arial,sans-serif;letter-spacing:4px}
+.chrome-line{height:2px;position:relative;overflow:hidden}
+.chrome-line:after{content:"";position:absolute;top:0;left:-35%;width:28%;height:100%;background:linear-gradient(90deg,transparent,#fff,transparent);filter:blur(1px);animation:lineSweep 4s linear infinite}
+@keyframes lineSweep{to{left:115%}}
+main{width:min(100% - 28px,560px);margin:0 auto;padding:12px 0 26px}
+h1,h2{font:700 italic 19px 'Orbitron',Arial,sans-serif;letter-spacing:.7px;margin:24px 0 13px}
+.panel{position:relative;overflow:hidden;padding:19px;background:linear-gradient(145deg,rgba(18,21,27,.94),rgba(5,6,8,.94) 65%);border:1px solid #454b56;border-top:2px solid #dfe4ee;box-shadow:0 12px 40px rgba(0,0,0,.42),0 0 22px rgba(151,174,225,.08)}
+.panel:before{content:"";position:absolute;top:0;left:-70%;width:45%;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:panelShine 7s ease-in-out infinite}
+@keyframes panelShine{0%,35%{left:-70%}75%,100%{left:130%}}
+label{display:block;color:#c3c9d3;font-size:14px;margin:16px 0 6px}
+.panel>label:first-child{margin-top:0}
+input,select{width:100%;min-height:46px;padding:12px;background:rgba(0,0,0,.72);border:1px solid #4a515d;border-radius:2px;color:#fff;font:600 16px 'Rajdhani',Arial,sans-serif;transition:border-color .2s,box-shadow .2s,background .2s}
+input::placeholder{color:#727985}
+.age-warning{display:none;align-items:center;gap:5px;margin:6px 0 0;font:500 11px/1.35 'Rajdhani',Arial,sans-serif;color:#d7ad69;letter-spacing:.1px}
+.age-warning.show{display:flex}
+.age-warning .dot{width:5px;height:5px;border-radius:50%;background:#d7ad69;flex:none;box-shadow:0 0 7px rgba(215,173,105,.45)}
+input:focus,select:focus{outline:none}
+.status{display:flex;gap:10px}
+.status label{flex:1;margin:0;padding:11px 8px;border:1px solid #4a515d;text-align:center;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.status input{width:auto;min-height:0;accent-color:#dce4f5}
+button,.tg{display:block;width:100%;min-height:48px;padding:14px 18px;margin-top:19px;border:0;background:linear-gradient(165deg,#fff 0%,#d9dce8 35%,#777e8b 53%,#eceef6 76%,#a4aab7 100%);color:#050608;font:700 13px 'Orbitron',Arial,sans-serif;letter-spacing:.35px;text-align:center;text-decoration:none;cursor:pointer;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);box-shadow:0 5px 20px rgba(186,203,245,.10)}
+button:hover,.tg:hover{filter:brightness(1.12);box-shadow:0 0 22px rgba(190,208,255,.22)}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,.tg:focus-visible{outline:2px solid white;outline-offset:4px}
+#message{text-align:center;font-size:14px;overflow-wrap:anywhere;line-height:1.5;margin-top:12px}
+#card{padding:2px}
+.face{background:radial-gradient(ellipse at 50% 0%,#151a24 0%,#030405 50%);padding:18px}
+.cardhead{text-align:center}
+.cardhead img{display:block;width:min(100%,260px);height:auto;max-height:125px;object-fit:contain;margin:0 auto 5px}
+.cardbrand{font:700 15px 'Orbitron',Arial,sans-serif;letter-spacing:1px}
+.cardtitle{font-size:12px;color:#a9afb6}
+.face .chrome-line{margin:14px 0}
+.identity{display:flex;align-items:center;gap:14px;min-width:0}
+.avatar{width:82px;height:82px;flex:none;object-fit:contain}
+.identity strong{display:block;font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.identity span{display:block;font-size:14px;color:#c3c7cc;margin-top:4px;overflow-wrap:anywhere}
+.identity>div{min-width:0}
+.cardinfo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.info small{display:block;color:#8f959c;font-size:11px;margin-bottom:3px}
+.info strong{font-size:15px;overflow-wrap:anywhere}
+.cardfooter{text-align:center;color:#a9afb6;font-size:10px;letter-spacing:1px;margin-top:16px}
+footer{text-align:center;color:#777;font-size:12px;padding:26px 16px 32px}
+footer span{color:#aeb6c4}
+.ripple{position:fixed;z-index:20;pointer-events:none;border-radius:50%;width:12px;height:12px;transform:translate(-50%,-50%) scale(0);animation:rippleOut .8s ease-out forwards}
+@keyframes rippleOut{to{transform:translate(-50%,-50%) scale(7);opacity:0}}
+@media(max-width:420px){
+ header{padding:38px 10px 18px}.logo{width:96vw}.sub{font-size:9px;letter-spacing:2.5px}
+ main{width:calc(100% - 22px)}.panel{padding:15px}.status{gap:7px}.status label{font-size:14px;padding:10px 4px}
+ .face{padding:13px}.identity{gap:10px}.avatar{width:68px;height:68px}.identity strong{font-size:18px}.cardinfo{gap:12px}
+}
+
+/* ===== Glow upgrade ===== */
+:root{--obsidian:#050608;--silver:#C8CDD6;--ice:#A9C5FF}
+body{background:var(--obsidian);color:var(--silver)}
+.bg-wash{background:var(--obsidian)}
+.ambient{background:var(--ice);opacity:.28}
+.ambient.two{opacity:.2}
+#fx-bg{filter:drop-shadow(0 0 6px var(--ice))}
+.scanlines{top:55%;opacity:.35;background:linear-gradient(var(--ice) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--ice) 1px,transparent 1px) 0 0/44px 44px;transform:perspective(320px) rotateX(58deg) scale(1.8);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);animation:grid 2.4s linear infinite}
+@keyframes grid{to{background-position:0 44px,0 44px}}
+#spot{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgba(169,197,255,.22),transparent 65%);transform:translate(50vw,30vh);transition:transform .5s ease-out}
+h1,h2{color:var(--silver);text-shadow:0 0 20px rgba(169,197,255,.8)}
+.chrome-line{background:linear-gradient(90deg,transparent,var(--ice),transparent);box-shadow:0 0 16px var(--ice)}
+.panel{border-color:rgba(169,197,255,.3);border-top-color:var(--ice);transition:box-shadow .4s}
+.panel:focus-within{box-shadow:0 0 42px rgba(169,197,255,.32)}
+input:focus,select:focus{border-color:var(--ice);box-shadow:0 0 20px rgba(169,197,255,.45)}
+#card{background:linear-gradient(135deg,var(--ice),#3a3f49 30%,var(--silver) 50%,#3a3f49 70%,var(--ice));box-shadow:0 0 40px rgba(169,197,255,.35)}
+.reveal{opacity:0;translate:0 28px;transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.shown{opacity:1;translate:0 0}
+button,.tg{background:linear-gradient(165deg,#fff,var(--silver) 45%,var(--ice))}
+button,.tg,.status label{transition:transform .35s cubic-bezier(.2,1.6,.4,1),box-shadow .3s,filter .3s}
+button:active,.tg:active,.status label:active{transform:scale(.94)}
+button:disabled{animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{filter:brightness(1.35)}}
+.status label:has(input:checked){border-color:var(--ice);box-shadow:0 0 20px rgba(169,197,255,.4)}
+.ripple{border:2px solid var(--ice);box-shadow:0 0 22px var(--ice)}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+ .reveal{opacity:1;translate:0 0}#spot{display:none}
+}
+#count{text-align:center;font:900 44px 'Orbitron',Arial,sans-serif;color:#A9C5FF;text-shadow:0 0 22px #A9C5FF;margin-top:16px}
+#count:empty{display:none}
+#count small{display:block;font:600 14px 'Rajdhani',Arial,sans-serif;color:#C8CDD6;text-shadow:none}
+button,.tg{clip-path:none;border-radius:10px}
+
+/* ===== APEX midnight blue + electric cyan theme ===== */
+:root{--obsidian:#070b13;--silver:#f2f7fc;--muted:#9db1c7;--line:rgba(48,166,255,.28);--panel:rgba(12,20,33,.96);--ice:#45c9ff;--gold:#45c9ff}
+body{background:#070b13;color:#f2f7fc;font-family:'Inter','Battambang',Arial,sans-serif}
+.bg-wash{background:radial-gradient(ellipse at 50% -10%,#102c4b 0%,#080f1b 48%,#050810 100%)}
+.ambient{background:#087bd4;opacity:.14;filter:blur(105px)}.ambient.two{background:#00d5ed;opacity:.09}
+#fx-bg{filter:drop-shadow(0 0 5px rgba(45,190,255,.35))}
+.scanlines{opacity:.08;background:linear-gradient(rgba(35,151,255,.10) 1px,transparent 1px) 0 0/54px 54px,linear-gradient(90deg,rgba(35,151,255,.08) 1px,transparent 1px) 0 0/54px 54px}
+.logo{filter:drop-shadow(0 0 15px rgba(35,183,255,.25))}
+.sub{color:#8bdcff;letter-spacing:2px}
+.chrome-line{background:linear-gradient(90deg,transparent,#20bfff,transparent);box-shadow:0 0 13px rgba(32,191,255,.35)}
+h1,h2{color:#eff8ff;text-shadow:0 0 18px rgba(32,191,255,.14);line-height:1.5}
+.panel{background:linear-gradient(145deg,rgba(17,29,47,.97),rgba(7,13,23,.98) 70%);border:1px solid rgba(48,166,255,.25);border-top:2px solid #24baff;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.42),0 0 26px rgba(32,160,255,.06)}
+.panel:before{background:linear-gradient(90deg,transparent,#7ce2ff,transparent)}
+label{color:#dcecff;line-height:1.65}
+input,select{border:1px solid rgba(64,165,235,.28);border-radius:11px;background:rgba(3,9,18,.78);color:#fff;min-height:49px;padding:12px 14px;font-family:'Inter','Battambang',sans-serif}
+input::placeholder{color:#8298ae}
+input:focus,select:focus{border-color:#35c5ff;box-shadow:0 0 0 3px rgba(53,197,255,.12),0 0 18px rgba(53,197,255,.13)}
+.status label{border:1px solid rgba(64,165,235,.25);border-radius:11px;background:rgba(0,0,0,.22);line-height:1.5}
+.status label:has(input:checked){border-color:#35c5ff;background:rgba(35,170,255,.10);box-shadow:0 0 17px rgba(53,197,255,.14)}
+.status input{accent-color:#35c5ff}
+button,.tg{background:linear-gradient(135deg,#65dcff 0%,#169fe8 52%,#1260ad 100%);color:#04111d;border-radius:12px;min-height:52px;box-shadow:0 8px 24px rgba(25,160,240,.17);letter-spacing:.25px;font-family:'Inter','Battambang',sans-serif}
+button:hover,.tg:hover{filter:brightness(1.08);box-shadow:0 0 25px rgba(35,183,255,.28)}
+button:active,.tg:active,.status label:active{transform:scale(.975)}
+#message{color:#b9eaff}
+#card{border-radius:17px;background:linear-gradient(135deg,#29bfff,#123e68 30%,#c6f3ff 50%,#123e68 70%,#29bfff);box-shadow:0 0 32px rgba(35,183,255,.16)}
+.face{border-radius:15px;background:radial-gradient(ellipse at 50% 0%,#183756 0%,#080d16 58%)}
+.info small{color:#a9c9e4;line-height:1.65}.cardfooter{color:#9ddfff}
+footer{color:#91a8bf}footer span{color:#45c9ff}
+.km,.km-inline,.km-btn,.km-footer{font-family:'Battambang','Noto Sans Khmer',sans-serif;font-weight:500;letter-spacing:0}
+.km{display:block;color:#8edcff;font-size:12px;line-height:1.75;margin-top:1px}
+.km-inline{display:inline-block;margin-left:6px;color:#8edcff;font-size:11px;letter-spacing:0}
+.km-btn{display:block;font-size:12px;line-height:1.6;margin-top:1px}
+.km-footer{margin-top:7px;color:#9ac8e5;font-size:11px;line-height:1.8}
+.status .km{font-size:11px}.info .km{font-size:10px;margin-top:0}
+.reveal{transition:opacity .65s,translate .65s cubic-bezier(.2,.8,.2,1)}
+.ripple{border:2px solid #45c9ff;box-shadow:0 0 20px rgba(69,201,255,.65)}
+#count{color:#45c9ff;text-shadow:0 0 18px rgba(69,201,255,.45)}
+@media(max-width:420px){.sub{font-size:9px;letter-spacing:1.3px}.km-inline{font-size:10px}.status label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ambient,.logo,.chrome-line:after{animation:none!important}}
+
+
+/* ===== Cosmic black-hole + spaceship background ===== */
+.cosmic-art{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;opacity:.94}
+.cosmic-art .hole{transform-origin:78% 27%;animation:holePulse 8s ease-in-out infinite;filter:drop-shadow(0 0 28px rgba(38,155,255,.72))}
+.cosmic-art .ship{transform-origin:center;animation:shipCruise 24s ease-in-out infinite alternate}
+.cosmic-art .trail{animation:trailPulse 2.8s ease-in-out infinite alternate}
+@keyframes holePulse{0%,100%{opacity:.78;filter:drop-shadow(0 0 10px #3c8dff)}50%{opacity:1;filter:drop-shadow(0 0 24px #27cfff)}}
+@keyframes shipCruise{from{transform:translate(0,0) rotate(-8deg)}to{transform:translate(34px,22px) rotate(-3deg)}}
+@keyframes trailPulse{from{opacity:.22}to{opacity:.75}}
+@media(max-width:600px){.cosmic-art{opacity:.72}.cosmic-art .hole{transform-origin:82% 20%;transform:scale(1.12)}.cosmic-art .ship{transform-origin:center}}
+@media(prefers-reduced-motion:reduce){.cosmic-art *{animation:none!important}}
+
+/* ===== Galaxy glow + iPhone-style liquid glass upgrade ===== */
+:root{--glass-line:rgba(190,224,255,.24);--glass-fill:rgba(15,28,52,.40);--ice:#83d8ff}
+body{background:#030611;color:#f5f8ff}
+.bg-wash{background:
+ radial-gradient(ellipse at 16% 18%,rgba(49,77,190,.34),transparent 34%),
+ radial-gradient(ellipse at 82% 28%,rgba(0,190,255,.20),transparent 30%),
+ radial-gradient(ellipse at 48% 92%,rgba(105,65,210,.22),transparent 38%),
+ linear-gradient(145deg,#030611,#07152b 52%,#030611)}
+.ambient{background:#5e8dff;opacity:.20;filter:blur(120px)}
+.ambient.two{background:#00d9ff;opacity:.15}
+.scanlines{opacity:.13;background:radial-gradient(circle,rgba(160,210,255,.85) 1px,transparent 1.5px) 0 0/34px 34px;transform:none;mask-image:linear-gradient(180deg,#000,transparent 92%);animation:starDrift 45s linear infinite}
+@keyframes starDrift{to{background-position:0 340px}}
+#fx-bg{filter:drop-shadow(0 0 8px rgba(112,194,255,.65))}
+#spot{background:radial-gradient(circle,rgba(120,200,255,.20),rgba(90,130,255,.08) 35%,transparent 70%);mix-blend-mode:screen}
+header:after{background:radial-gradient(ellipse at 50% 45%,rgba(93,151,255,.20),transparent 70%)}
+.logo{filter:drop-shadow(0 0 18px rgba(107,190,255,.32))}
+.sub{color:#b8dfff;text-shadow:0 0 15px rgba(91,176,255,.45)}
+h1,h2{color:#f4f9ff;text-shadow:0 0 24px rgba(90,174,255,.55)}
+.panel{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(133,181,255,.055) 38%,rgba(8,20,42,.54) 100%);border:1px solid var(--glass-line);border-top:1px solid rgba(226,244,255,.48);border-radius:28px;backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(150,200,255,.08),0 22px 70px rgba(0,0,0,.38),0 0 36px rgba(54,139,255,.14);padding:22px}
+.panel:after{content:"";position:absolute;inset:1px;border-radius:27px;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.12),transparent 26%,transparent 70%,rgba(115,191,255,.10));}
+.panel:before{height:2px;width:55%;left:-70%;background:linear-gradient(90deg,transparent,rgba(210,240,255,.9),transparent);filter:blur(1px)}
+label{color:#dcecff}
+input,select{border:1px solid rgba(185,218,255,.20);border-radius:15px;background:linear-gradient(145deg,rgba(3,11,26,.62),rgba(28,48,80,.32));color:#fff;box-shadow:inset 0 1px 5px rgba(0,0,0,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+input::placeholder{color:#91a9c8}
+input:focus,select:focus{border-color:rgba(120,207,255,.9);box-shadow:0 0 0 3px rgba(83,174,255,.12),0 0 24px rgba(79,175,255,.24)}
+.status label{border:1px solid rgba(185,218,255,.20);border-radius:15px;background:rgba(10,25,48,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.status label:has(input:checked){background:linear-gradient(135deg,rgba(74,155,255,.28),rgba(69,220,255,.10));border-color:rgba(130,210,255,.72);box-shadow:0 0 24px rgba(77,177,255,.22),inset 0 1px 0 rgba(255,255,255,.12)}
+button,.tg{border:1px solid rgba(205,239,255,.58);border-radius:17px;background:linear-gradient(135deg,rgba(144,213,255,.92),rgba(73,142,255,.88) 48%,rgba(91,225,255,.86));color:#06152c;box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 10px 28px rgba(39,135,255,.24),0 0 25px rgba(62,178,255,.16);text-shadow:0 1px rgba(255,255,255,.28);position:relative;overflow:hidden}
+button:after{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(28deg);background:rgba(255,255,255,.35);filter:blur(8px);transition:left .65s ease}
+button:hover:after{left:125%}
+button:active,.tg:active,.status label:active{transform:scale(.965);filter:brightness(1.12)}
+#card{border-radius:25px;overflow:hidden;background:linear-gradient(135deg,rgba(128,205,255,.8),rgba(81,112,210,.55) 35%,rgba(20,32,62,.8) 70%,rgba(125,223,255,.7));box-shadow:0 0 45px rgba(83,161,255,.24);padding:1px}
+.face{border-radius:24px;background:linear-gradient(145deg,rgba(13,28,53,.94),rgba(4,10,23,.96));backdrop-filter:blur(24px)}
+.ripple{width:18px;height:18px;border:1.5px solid rgba(170,226,255,.95);background:radial-gradient(circle,rgba(143,216,255,.28),transparent 70%);box-shadow:0 0 18px rgba(103,195,255,.8),inset 0 0 12px rgba(160,225,255,.25);animation:rippleOut .72s cubic-bezier(.15,.65,.3,1) forwards}
+@keyframes rippleOut{0%{transform:translate(-50%,-50%) scale(.15);opacity:1}100%{transform:translate(-50%,-50%) scale(8);opacity:0}}
+footer{color:#9bb1d0}
+@media(max-width:420px){.panel{padding:17px;border-radius:23px}.panel:after{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.scanlines{animation:none!important}}
+
+
+/* ===== Clean glass membership ID card ===== */
+#card{padding:1px;border-radius:25px;background:linear-gradient(135deg,rgba(190,220,255,.78),rgba(95,132,190,.18),rgba(255,255,255,.48));box-shadow:0 18px 55px rgba(30,75,145,.22);overflow:hidden}
+#card .face{position:relative;isolation:isolate;overflow:hidden;min-height:300px;padding:22px;border:1px solid rgba(255,255,255,.24);border-radius:24px;background:radial-gradient(ellipse at 8% 0%,rgba(103,157,255,.24),transparent 45%),linear-gradient(145deg,rgba(20,32,55,.96),rgba(7,13,27,.97) 65%,rgba(12,27,48,.97));backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
+#card .face:before{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-85px;top:-100px;border:1px solid rgba(190,220,255,.2);border-radius:50%;box-shadow:0 0 0 18px rgba(160,200,255,.035),0 0 0 38px rgba(160,200,255,.025)}
+#card .face:after{content:"APEX";position:absolute;z-index:-1;right:14px;bottom:35px;font:900 76px 'Orbitron',sans-serif;letter-spacing:-5px;color:rgba(190,215,255,.045);pointer-events:none}
+#card .cardhead{display:grid;grid-template-columns:52px 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left}
+#card .cardhead img{grid-column:1;grid-row:1/3;width:52px;height:52px;max-height:none;object-fit:contain;margin:0;border-radius:15px;background:rgba(255,255,255,.07);padding:5px}
+#card .cardbrand{grid-column:2;grid-row:1;font-size:14px;letter-spacing:1.4px;color:#f4f7ff}
+#card .cardtitle{grid-column:2;grid-row:2;font-size:10px;letter-spacing:.3px;color:#aabbd5}
+#card .cardhead:after{content:"MEMBER ID";grid-column:3;grid-row:1/3;align-self:center;padding:7px 9px;border:1px solid rgba(155,195,255,.35);border-radius:999px;color:#bcd8ff;font:700 9px 'Orbitron',sans-serif;letter-spacing:.8px;background:rgba(120,170,255,.08)}
+#card .face .chrome-line{height:1px;margin:18px 0;background:linear-gradient(90deg,rgba(155,195,255,.65),rgba(255,255,255,.08),transparent);box-shadow:none}
+#card .identity{position:relative;align-items:center;gap:15px;padding:14px;border:1px solid rgba(210,228,255,.13);border-radius:18px;background:linear-gradient(120deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.08)}
+#card .avatar{width:66px;height:66px;padding:8px;border-radius:17px;background:linear-gradient(145deg,rgba(175,210,255,.22),rgba(255,255,255,.04));border:1px solid rgba(190,220,255,.25)}
+#card .identity strong{font:700 17px 'Inter',sans-serif;color:#fff;letter-spacing:.1px}
+#card .identity span{font:500 11px 'Inter',sans-serif;color:#aebfd9;margin-top:5px}
+#card #regno{color:#8fbaff;font-size:9px;letter-spacing:1.1px;text-transform:uppercase}
+#card .cardinfo{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px;margin-top:16px;padding:0 3px}
+#card .info small{font:500 9px 'Inter',sans-serif;color:#8ea4c3;margin-bottom:5px;letter-spacing:.2px}
+#card .info strong{display:block;font:600 11px 'Inter',sans-serif;color:#f0f5ff;line-height:1.35}
+#card .cardfooter{position:relative;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;margin-top:14px;color:#9eb4d2;font:600 8px 'Inter',sans-serif;letter-spacing:1px}
+#card .cardfooter:after{content:"16+ VERIFIED AGE";color:#9bc5ff;white-space:nowrap}
+@media(max-width:420px){#card .face{padding:16px;min-height:285px}#card .cardinfo{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 8px}#card .cardhead{grid-template-columns:44px 1fr auto;column-gap:9px}#card .cardhead img{width:44px;height:44px}#card .cardbrand{font-size:12px}#card .cardtitle{font-size:9px}#card .cardhead:after{font-size:8px;padding:6px 7px}#card .avatar{width:58px;height:58px}#card .identity strong{font-size:15px}}
+
+</style>
+
+<style id="apex-water-ripple-refinement">
+/* Small water-drop touch ripple: compact, soft and fast */
+.ripple{
+  width:8px!important;height:8px!important;border:1px solid rgba(120,218,255,.82)!important;
+  border-radius:50%;pointer-events:none;z-index:9999;
+  background:radial-gradient(circle,rgba(150,225,255,.20) 0%,rgba(90,195,255,.08) 48%,transparent 72%)!important;
+  box-shadow:0 0 7px rgba(69,201,255,.28)!important;
+  animation:apexWaterDrop .62s cubic-bezier(.18,.62,.35,1) forwards!important;
+}
+.ripple:after{content:"";position:absolute;inset:-1px;border:1px solid rgba(135,220,255,.62);border-radius:50%;animation:apexWaterRing .62s .06s ease-out forwards}
+@keyframes apexWaterDrop{0%{transform:translate(-50%,-50%) scale(.35);opacity:.85}100%{transform:translate(-50%,-50%) scale(3.2);opacity:0}}
+@keyframes apexWaterRing{0%{transform:scale(.5);opacity:.55}100%{transform:scale(2.1);opacity:0}}
+</style>
+
+<style id="apex-liquid-glass-finish">
+/* APEX Liquid Glass finish: translucent layered surfaces with soft refraction */
+:root{--lg-edge:rgba(220,244,255,.34);--lg-glow:rgba(78,190,255,.20)}
+.panel{isolation:isolate;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(123,183,255,.075) 32%,rgba(7,21,45,.48) 72%,rgba(255,255,255,.055));border:1px solid var(--lg-edge);border-top-color:rgba(255,255,255,.62);border-radius:30px;backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(170,220,255,.12),0 24px 65px rgba(0,0,0,.34),0 0 34px var(--lg-glow)}
+.panel:after{z-index:-1;background:linear-gradient(128deg,rgba(255,255,255,.16),transparent 24%,transparent 68%,rgba(98,195,255,.12)),radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.13),transparent 44%)}
+input,select{border:1px solid rgba(208,235,255,.28);border-top-color:rgba(255,255,255,.42);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(11,30,58,.46));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -8px 18px rgba(0,0,0,.12),0 8px 22px rgba(0,0,0,.12);backdrop-filter:blur(20px) saturate(175%);-webkit-backdrop-filter:blur(20px) saturate(175%)}
+.status label{border:1px solid rgba(208,235,255,.26);border-top-color:rgba(255,255,255,.4);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(13,33,62,.34));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px rgba(0,0,0,.12)}
+button,.tg{border:1px solid rgba(230,248,255,.72);border-top-color:rgba(255,255,255,.94);border-radius:19px;background:linear-gradient(145deg,rgba(226,248,255,.92),rgba(112,192,255,.78) 46%,rgba(76,157,240,.76));color:#071a30;box-shadow:inset 0 1px 0 rgba(255,255,255,.86),inset 0 -1px 0 rgba(27,105,173,.20),0 12px 30px rgba(33,142,225,.22),0 0 24px rgba(83,196,255,.15);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%)}
+button:before,.tg:before{content:"";position:absolute;inset:1px;border-radius:17px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.24),transparent 35%,transparent 70%,rgba(255,255,255,.12))}
+#card{border:1px solid rgba(230,247,255,.58);background:linear-gradient(135deg,rgba(226,248,255,.76),rgba(100,177,255,.30),rgba(255,255,255,.58));box-shadow:0 20px 60px rgba(32,119,205,.24),0 0 32px rgba(91,194,255,.16)}
+#card .face{background:linear-gradient(145deg,rgba(30,62,101,.78),rgba(7,20,43,.82) 58%,rgba(20,55,86,.76));border-color:rgba(230,246,255,.28);backdrop-filter:blur(36px) saturate(185%);-webkit-backdrop-filter:blur(36px) saturate(185%)}
+#card .identity{background:linear-gradient(130deg,rgba(255,255,255,.14),rgba(255,255,255,.035));border-color:rgba(230,245,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 25px rgba(0,0,0,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.logo{filter:drop-shadow(0 8px 22px rgba(70,190,255,.32))}
+@media(hover:hover){.panel:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 28px 75px rgba(0,0,0,.38),0 0 42px rgba(78,190,255,.22)}}
+@media(prefers-reduced-motion:reduce){.panel,.logo,button,.tg{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="bg-wash"></div><div class="ambient one"></div><div class="ambient two"></div>
+<svg class="cosmic-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+  <radialGradient id="holeCore"><stop offset="0" stop-color="#000"/><stop offset=".58" stop-color="#01020a"/><stop offset=".76" stop-color="#071020"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="accretion" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7f4ff"/><stop offset=".25" stop-color="#39c8ff"/><stop offset=".58" stop-color="#6478ff"/><stop offset="1" stop-color="#bd72ff"/></linearGradient>
+  <linearGradient id="shipMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fdff"/><stop offset=".42" stop-color="#72cfff"/><stop offset="1" stop-color="#244c91"/></linearGradient>
+  <filter id="blurGlow"><feGaussianBlur stdDeviation="12"/></filter>
+ </defs>
+ <g class="hole" transform="translate(1120 220)">
+  <ellipse rx="205" ry="66" fill="none" stroke="#2c8fff" stroke-width="30" opacity=".22" filter="url(#blurGlow)"/>
+  <ellipse rx="178" ry="57" fill="none" stroke="url(#accretion)" stroke-width="12" transform="rotate(-18)" opacity=".95"/>
+  <ellipse rx="150" ry="47" fill="none" stroke="#e1faff" stroke-width="3" transform="rotate(-18)" opacity=".8"/>
+  <circle r="112" fill="url(#holeCore)"/>
+  <ellipse rx="112" ry="35" fill="#000" stroke="#80dfff" stroke-width="2" opacity=".9"/>
+  <path d="M-170 0 Q0 -80 170 0" fill="none" stroke="#70dfff" stroke-width="2" opacity=".6"/>
+ </g>
+ <g class="ship" transform="translate(250 265)">
+  <path class="trail" d="M-12 0 L-145 42 L-32 15Z" fill="#45caff" opacity=".5" filter="url(#blurGlow)"/>
+  <path d="M-55 0 L-18 -17 L48 -8 L78 0 L48 8 L-18 17Z" fill="url(#shipMetal)" stroke="#d6f7ff" stroke-width="2"/>
+  <path d="M-10 -13 L14 -39 L31 -12 M-10 13 L14 39 L31 12" fill="#357fc0" stroke="#9deaff" stroke-width="2"/>
+  <path d="M24 -7 L48 0 L24 7Z" fill="#fff" opacity=".9"/>
+  <circle cx="-15" cy="0" r="5" fill="#baf5ff"/>
+  <path d="M-52 0 L-115 0" stroke="#66d8ff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+ </g>
+ <g fill="#d7f4ff"><circle cx="170" cy="130" r="2"/><circle cx="490" cy="180" r="1.5"/><circle cx="780" cy="90" r="2"/><circle cx="1330" cy="470" r="1.6"/><circle cx="930" cy="680" r="1.5"/><circle cx="360" cy="720" r="2"/></g>
+</svg>
+<div class="scanlines"></div><canvas id="fx-bg" aria-hidden="true"></canvas>
+
+<header>
+ <img src="apex-logo.jpg" class="logo" alt="APEX logo">
+ <div class="sub">CPM OFFICIAL COMMUNITY <span class="km-inline">សហគមន៍ផ្លូវការ</span></div>
+</header>
+<div class="chrome-line"></div>
+
+<main>
+<h1>Member Registration <span class="km">ចុះឈ្មោះសមាជិក</span></h1>
+<form id="register" class="panel">
+ <label for="player">Full name <span class="km">ឈ្មោះពេញ</span></label>
+ <input id="player" required maxlength="60" autocomplete="name" placeholder="Enter your full name">
+
+ <label for="age">Age <span class="km">អាយុ</span></label>
+ <input id="age" type="number" min="16" max="120" required inputmode="numeric" placeholder="Enter your age">
+ <div id="ageWarning" class="age-warning" role="status"><span class="dot"></span><span>16+ required to register · អាយុ ១៦ ឆ្នាំឡើងទៅ</span></div>
+
+ <label for="gender">Gender <span class="km">ភេទ</span></label>
+ <select id="gender" required>
+  <option value="">Select gender / ជ្រើសរើសភេទ</option>
+  <option>Male</option><option>Female</option><option>Other</option>
+ </select>
+
+ <label for="gameName">Game Name <span class="km">ឈ្មោះក្នុងហ្គេម</span></label>
+ <input id="gameName" required maxlength="60" autocomplete="off" placeholder="Enter your in-game name">
+ <input id="telegram" type="hidden" value="Not provided">
+
+ <label for="cpmid">CPM Player ID <span class="km">លេខសម្គាល់អ្នកលេង CPM</span></label>
+ <input id="cpmid" required maxlength="40" autocomplete="off" placeholder="Enter your CPM ID">
+
+ <label>Player status <span class="km">ស្ថានភាពអ្នកលេង</span></label>
+ <div class="status">
+  <label><input type="radio" name="status" value="New Player" required> New Player <span class="km">អ្នកលេងថ្មី</span></label>
+  <label><input type="radio" name="status" value="Existing Player" required> Existing Player <span class="km">អ្នកលេងចាស់</span></label>
+ </div>
+
+ <button type="submit" id="submitBtn">Submit Registration <span class="km-btn">ចុះឈ្មោះ</span></button>
+ <div id="count" role="timer"></div>
+ <div id="message" aria-live="polite"></div>
+</form>
+
+<h2>Your Player Card <span class="km">កាតអ្នកលេងរបស់អ្នក</span></h2>
+<div id="card">
+ <div class="face">
+  <div class="cardhead">
+   <img src="apex-logo.jpg" alt="APEX logo">
+   <div class="cardbrand">CPM OFFICIAL</div>
+   <div class="cardtitle">Official Player Pass · ប័ណ្ណសម្គាល់អ្នកលេងផ្លូវការ</div>
+  </div>
+  <div class="chrome-line"></div>
+  <div class="identity">
+   <img class="avatar" alt="APEX avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23777d84'/%3E%3Cstop offset='1' stop-color='%23e8ebee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 2L92 26V74L50 98L8 74V26Z' fill='%23000' stroke='url(%23c)' stroke-width='4'/%3E%3Cpath d='M25 55C25 32 37 22 52 22C68 22 77 36 77 55L72 74H58L50 65L42 74H30Z' fill='url(%23c)'/%3E%3Cpath d='M31 46H72L68 58H37Z' fill='%23000'/%3E%3C/svg%3E">
+   <div>
+    <strong id="cplayer">Your Name</strong><span id="ctelegram">Game Name</span><span id="regno">Player registration</span>
+   </div>
+  </div>
+  <div class="cardinfo">
+   <div class="info"><small>CPM Game ID <span class="km">លេខសម្គាល់ CPM</span></small><strong id="ccpmid">--</strong></div>
+   <div class="info"><small>Player Status <span class="km">ស្ថានភាព</span></small><strong id="cstatus">--</strong></div>
+   <div class="info"><small>Age <span class="km">អាយុ</span></small><strong id="cage">--</strong></div>
+   <div class="info"><small>Gender <span class="km">ភេទ</span></small><strong id="cgender">--</strong></div>
+   <div class="info"><small>Member Number <span class="km">លេខសមាជិក</span></small><strong id="cmember">Pending</strong></div>
+   <div class="info"><small>Join Date <span class="km">ថ្ងៃចូលរួម</span></small><strong id="cdate">--</strong></div>
+  </div>
+  <div class="chrome-line"></div>
+  <div class="cardfooter">APEX CPM OFFICIAL, CAMBODIA · កម្ពុជា</div>
+ </div>
+</div>
+<button type="button" id="downloadBtn">Download Player Card <span class="km-btn">ទាញយកកាត</span></button>
+</main>
+<footer>APEX CPM OFFICIAL <span>© 2027</span><div class="km-footer">សហគមន៍អ្នកលេង Car Parking Multiplayer កម្ពុជា</div></footer>
+
+<script>
+/* Ambient chrome particle field */
+(() => {
+ const canvas=document.getElementById("fx-bg"),ctx=canvas.getContext("2d");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let w=0,h=0,dpr=1,particles=[];
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+  canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+  canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(75,Math.max(24,Math.floor(w*h/16000)));
+  particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.4,v:.12+Math.random()*.32,a:.15+Math.random()*.45,phase:Math.random()*6.28}));
+ }
+ function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(const p of particles){
+   p.y-=p.v;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}
+   p.phase+=.012;
+   const alpha=p.a*(.65+.35*Math.sin(p.phase));
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+   ctx.fillStyle=`rgba(211,222,244,${alpha})`;ctx.fill();
+   if(p.r>1.35){
+    ctx.strokeStyle=`rgba(190,205,232,${alpha*.25})`;ctx.beginPath();ctx.moveTo(p.x-5,p.y);ctx.lineTo(p.x+5,p.y);ctx.stroke();
+   }
+  }
+  if(!reduced)requestAnimationFrame(draw);
+ }
+ addEventListener("resize",resize,{passive:true});resize();draw();
+})();
+
+/* Ripple on every tap, and a light that follows your finger */
+const spot=document.createElement("div");
+spot.id="spot";
+document.body.appendChild(spot);
+const moveSpot=e=>spot.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+addEventListener("pointermove",moveSpot,{passive:true});
+document.addEventListener("pointerdown",e=>{
+ moveSpot(e);
+ const ripple=document.createElement("span");ripple.className="ripple";
+ ripple.style.left=e.clientX+"px";ripple.style.top=e.clientY+"px";
+ document.body.appendChild(ripple);setTimeout(()=>ripple.remove(),850);
+},{passive:true});
+
+/* Sections glide in (the card is left out so the PNG is never faded) */
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(list=>list.forEach(i=>{
+  if(i.isIntersecting){i.target.classList.add("shown");io.unobserve(i.target)}
+ }));
+ document.querySelectorAll("main h1,main h2,.panel").forEach(el=>{el.classList.add("reveal");io.observe(el)});
+}
+
+const WORKER_URL = "https://icy-morning-800d.apexcpmofficial.workers.dev";
+const $ = id => document.getElementById(id);
+const form = $("register"),message = $("message"),submitBtn = $("submitBtn");
+let memberNumber = "",joinDate = "";
+const status = () => form.querySelector('[name="status"]:checked')?.value || "";
+
+function updateCard(){
+ $("cplayer").textContent=$("player").value||"Your Name";
+ $("cage").textContent=$("age").value||"--";
+ $("cgender").textContent=$("gender").value||"--";
+ $("ctelegram").textContent=$("gameName").value||"Game Name";
+ $("ccpmid").textContent=$("cpmid").value||"--";
+ $("cstatus").textContent=status()||"--";
+ $("cmember").textContent=memberNumber||"Pending";
+ $("cdate").textContent=joinDate||"--";
+ $("regno").textContent=memberNumber||"Player registration";
+}
+form.addEventListener("input",updateCard);
+function updateAgeWarning(){
+ const raw=$("age").value,age=Number(raw),warn=$("ageWarning");
+ warn.classList.toggle("show",raw!==""&&Number.isFinite(age)&&age<16);
+}
+$("age").addEventListener("input",updateAgeWarning);
+form.addEventListener("change",updateCard);
+
+async function generateCard(){
+ await document.fonts.ready;
+ return html2canvas($("card"),{backgroundColor:"#000000",scale:2,useCORS:true});
+}
+$("downloadBtn").addEventListener("click",async()=>{
+ try{
+  updateCard();const canvas=await generateCard();
+  const link=document.createElement("a");link.download="APEX-PLAYER-CARD.png";
+  link.href=canvas.toDataURL("image/png");link.click();
+ }catch(error){
+  alert("Could not make the card image. Please take a screenshot instead.");
+  console.error(error);
+ }
+});
+
+let countTimer;
+function startCount(seconds){
+ const show=()=>{
+  $("count").innerHTML=seconds>0?seconds+"<small>Sending your ID card...</small>":"...<small>Almost done, please wait</small>";
+  seconds--;
+ };
+ clearInterval(countTimer);show();countTimer=setInterval(show,1000);
+}
+function stopCount(done){
+ clearInterval(countTimer);
+ $("count").innerHTML=done?"&#10003;<small>ID card sent</small>":"";
+}
+
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ const enteredAge=Number($("age").value);
+ if(!Number.isInteger(enteredAge)||enteredAge<16){
+  updateAgeWarning();
+  $("age").focus();return;
+ }
+ submitBtn.disabled=true;message.textContent="Submitting...";
+ startCount(15);
+ try{
+  joinDate=new Date().toLocaleDateString("en-GB");
+  memberNumber="APX-"+crypto.randomUUID().replaceAll("-","").slice(0,8).toUpperCase();
+  updateCard();
+  const canvas=await generateCard();
+  const data={
+   playerName:$("player").value.trim(),age:$("age").value,gender:$("gender").value,
+   telegramUsername:$("telegram").value.trim(),gameName:$("gameName").value.trim(),cpmId:$("cpmid").value.trim(),
+   memberNumber,joinDate,status:status(),cardImage:canvas.toDataURL("image/png")
+  };
+  message.textContent="Sending your card to APEX for review...";
+  const response=await fetch(WORKER_URL+"/register",{
+   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)
+  });
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||"Registration failed");
+  if(!result.connectUrl)throw new Error("Telegram connection link missing.");
+  stopCount(true);
+  message.textContent="Opening Telegram. Press Start in the bot. If it did not open, use the button below.";
+  const link=document.createElement("a");link.href=result.connectUrl;
+  link.textContent="Open Telegram bot";link.className="tg";
+  link.target="_blank";link.rel="noopener noreferrer";message.appendChild(link);
+  setTimeout(()=>{window.location.href=result.connectUrl},1500);
+ }catch(error){
+  stopCount(false);
+  message.textContent="Could not send your registration. Check your internet and try again.";
+  console.error(error);
+ }finally{submitBtn.disabled=false;}
+});
+updateCard();
+</script>
+</body>
+</html>
