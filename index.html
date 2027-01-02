@@ -151,6 +151,47 @@ footer{color:#91a8bf}footer span{color:#45c9ff}
 @media(max-width:420px){.sub{font-size:9px;letter-spacing:1.3px}.km-inline{font-size:10px}.status label{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.ambient,.logo,.chrome-line:after{animation:none!important}}
 
+
+/* ===== Galaxy glow + iPhone-style liquid glass upgrade ===== */
+:root{--glass-line:rgba(190,224,255,.24);--glass-fill:rgba(15,28,52,.40);--ice:#83d8ff}
+body{background:#030611;color:#f5f8ff}
+.bg-wash{background:
+ radial-gradient(ellipse at 16% 18%,rgba(49,77,190,.34),transparent 34%),
+ radial-gradient(ellipse at 82% 28%,rgba(0,190,255,.20),transparent 30%),
+ radial-gradient(ellipse at 48% 92%,rgba(105,65,210,.22),transparent 38%),
+ linear-gradient(145deg,#030611,#07152b 52%,#030611)}
+.ambient{background:#5e8dff;opacity:.20;filter:blur(120px)}
+.ambient.two{background:#00d9ff;opacity:.15}
+.scanlines{opacity:.13;background:radial-gradient(circle,rgba(160,210,255,.85) 1px,transparent 1.5px) 0 0/34px 34px;transform:none;mask-image:linear-gradient(180deg,#000,transparent 92%);animation:starDrift 45s linear infinite}
+@keyframes starDrift{to{background-position:0 340px}}
+#fx-bg{filter:drop-shadow(0 0 8px rgba(112,194,255,.65))}
+#spot{background:radial-gradient(circle,rgba(120,200,255,.20),rgba(90,130,255,.08) 35%,transparent 70%);mix-blend-mode:screen}
+header:after{background:radial-gradient(ellipse at 50% 45%,rgba(93,151,255,.20),transparent 70%)}
+.logo{filter:drop-shadow(0 0 18px rgba(107,190,255,.32))}
+.sub{color:#b8dfff;text-shadow:0 0 15px rgba(91,176,255,.45)}
+h1,h2{color:#f4f9ff;text-shadow:0 0 24px rgba(90,174,255,.55)}
+.panel{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(133,181,255,.055) 38%,rgba(8,20,42,.54) 100%);border:1px solid var(--glass-line);border-top:1px solid rgba(226,244,255,.48);border-radius:28px;backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(150,200,255,.08),0 22px 70px rgba(0,0,0,.38),0 0 36px rgba(54,139,255,.14);padding:22px}
+.panel:after{content:"";position:absolute;inset:1px;border-radius:27px;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.12),transparent 26%,transparent 70%,rgba(115,191,255,.10));}
+.panel:before{height:2px;width:55%;left:-70%;background:linear-gradient(90deg,transparent,rgba(210,240,255,.9),transparent);filter:blur(1px)}
+label{color:#dcecff}
+input,select{border:1px solid rgba(185,218,255,.20);border-radius:15px;background:linear-gradient(145deg,rgba(3,11,26,.62),rgba(28,48,80,.32));color:#fff;box-shadow:inset 0 1px 5px rgba(0,0,0,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+input::placeholder{color:#91a9c8}
+input:focus,select:focus{border-color:rgba(120,207,255,.9);box-shadow:0 0 0 3px rgba(83,174,255,.12),0 0 24px rgba(79,175,255,.24)}
+.status label{border:1px solid rgba(185,218,255,.20);border-radius:15px;background:rgba(10,25,48,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.status label:has(input:checked){background:linear-gradient(135deg,rgba(74,155,255,.28),rgba(69,220,255,.10));border-color:rgba(130,210,255,.72);box-shadow:0 0 24px rgba(77,177,255,.22),inset 0 1px 0 rgba(255,255,255,.12)}
+button:not(.sound-toggle),.tg{border:1px solid rgba(205,239,255,.58);border-radius:17px;background:linear-gradient(135deg,rgba(144,213,255,.92),rgba(73,142,255,.88) 48%,rgba(91,225,255,.86));color:#06152c;box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 10px 28px rgba(39,135,255,.24),0 0 25px rgba(62,178,255,.16);text-shadow:0 1px rgba(255,255,255,.28);position:relative;overflow:hidden}
+button:not(.sound-toggle):after{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(28deg);background:rgba(255,255,255,.35);filter:blur(8px);transition:left .65s ease}
+button:not(.sound-toggle):hover:after{left:125%}
+button:active,.tg:active,.status label:active{transform:scale(.965);filter:brightness(1.12)}
+.sound-toggle{border:1px solid rgba(190,225,255,.30);border-radius:999px;background:rgba(12,27,52,.48);color:#e9f6ff;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 25px rgba(0,0,0,.2)}
+#card{border-radius:25px;overflow:hidden;background:linear-gradient(135deg,rgba(128,205,255,.8),rgba(81,112,210,.55) 35%,rgba(20,32,62,.8) 70%,rgba(125,223,255,.7));box-shadow:0 0 45px rgba(83,161,255,.24);padding:1px}
+.face{border-radius:24px;background:linear-gradient(145deg,rgba(13,28,53,.94),rgba(4,10,23,.96));backdrop-filter:blur(24px)}
+.ripple{width:18px;height:18px;border:1.5px solid rgba(170,226,255,.95);background:radial-gradient(circle,rgba(143,216,255,.28),transparent 70%);box-shadow:0 0 18px rgba(103,195,255,.8),inset 0 0 12px rgba(160,225,255,.25);animation:rippleOut .72s cubic-bezier(.15,.65,.3,1) forwards}
+@keyframes rippleOut{0%{transform:translate(-50%,-50%) scale(.15);opacity:1}100%{transform:translate(-50%,-50%) scale(8);opacity:0}}
+footer{color:#9bb1d0}
+@media(max-width:420px){.panel{padding:17px;border-radius:23px}.panel:after{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.scanlines{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -171,7 +212,7 @@ footer{color:#91a8bf}footer span{color:#45c9ff}
  <input id="player" required maxlength="60" autocomplete="name" placeholder="Enter your full name">
 
  <label for="age">Age <span class="km">អាយុ</span></label>
- <input id="age" type="number" min="1" max="120" required inputmode="numeric" placeholder="Enter your age">
+ <input id="age" type="number" min="16" max="120" required inputmode="numeric" placeholder="Enter your age">
 
  <label for="gender">Gender <span class="km">ភេទ</span></label>
  <select id="gender" required>
@@ -273,4 +314,132 @@ function playClick(kind="click"){
   filter.type="lowpass";filter.frequency.value=2600;
   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.075,now+.012);
   gain.gain.exponentialRampToValueAtTime(.0001,now+.16);
-  osc.con
+  osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
+  osc.start(now);osc.stop(now+.17);
+ }catch(err){/* Audio is optional; registration must still work. */}
+}
+const soundToggle=document.getElementById("soundToggle");
+soundToggle.addEventListener("click",()=>{
+ soundEnabled=!soundEnabled;
+ soundToggle.textContent=soundEnabled?"SOUND: ON · សំឡេងបើក":"SOUND: OFF · សំឡេងបិទ";
+ soundToggle.setAttribute("aria-pressed",String(soundEnabled));
+ soundToggle.setAttribute("aria-label",soundEnabled?"Turn sound off":"Turn sound on");
+ if(soundEnabled)playClick();
+});
+document.addEventListener("click",e=>{
+ const target=e.target.closest("button,.tg,.status label");
+ if(target&&target!==soundToggle&&!target.disabled)playClick(target.id==="submitBtn"?"submit":target.id==="downloadBtn"?"download":"click");
+});
+
+/* Ripple on every tap, and a light that follows your finger */
+const spot=document.createElement("div");
+spot.id="spot";
+document.body.appendChild(spot);
+const moveSpot=e=>spot.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+addEventListener("pointermove",moveSpot,{passive:true});
+document.addEventListener("pointerdown",e=>{
+ moveSpot(e);
+ const ripple=document.createElement("span");ripple.className="ripple";
+ ripple.style.left=e.clientX+"px";ripple.style.top=e.clientY+"px";
+ document.body.appendChild(ripple);setTimeout(()=>ripple.remove(),850);
+},{passive:true});
+
+/* Sections glide in (the card is left out so the PNG is never faded) */
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(list=>list.forEach(i=>{
+  if(i.isIntersecting){i.target.classList.add("shown");io.unobserve(i.target)}
+ }));
+ document.querySelectorAll("main h1,main h2,.panel").forEach(el=>{el.classList.add("reveal");io.observe(el)});
+}
+
+const WORKER_URL = "https://icy-morning-800d.apexcpmofficial.workers.dev";
+const $ = id => document.getElementById(id);
+const form = $("register"),message = $("message"),submitBtn = $("submitBtn");
+let memberNumber = "",joinDate = "";
+const status = () => form.querySelector('[name="status"]:checked')?.value || "";
+
+function updateCard(){
+ $("cplayer").textContent=$("player").value||"Your Name";
+ $("cage").textContent=$("age").value||"--";
+ $("cgender").textContent=$("gender").value||"--";
+ $("ctelegram").textContent=$("gameName").value||"Game Name";
+ $("ccpmid").textContent=$("cpmid").value||"--";
+ $("cstatus").textContent=status()||"--";
+ $("cmember").textContent=memberNumber||"Pending";
+ $("cdate").textContent=joinDate||"--";
+ $("regno").textContent=memberNumber||"Player registration";
+}
+form.addEventListener("input",updateCard);
+form.addEventListener("change",updateCard);
+
+async function generateCard(){
+ await document.fonts.ready;
+ return html2canvas($("card"),{backgroundColor:"#000000",scale:2,useCORS:true});
+}
+$("downloadBtn").addEventListener("click",async()=>{
+ try{
+  updateCard();const canvas=await generateCard();
+  const link=document.createElement("a");link.download="APEX-PLAYER-CARD.png";
+  link.href=canvas.toDataURL("image/png");link.click();
+ }catch(error){
+  alert("Could not make the card image. Please take a screenshot instead.");
+  console.error(error);
+ }
+});
+
+let countTimer;
+function startCount(seconds){
+ const show=()=>{
+  $("count").innerHTML=seconds>0?seconds+"<small>Sending your ID card...</small>":"...<small>Almost done, please wait</small>";
+  seconds--;
+ };
+ clearInterval(countTimer);show();countTimer=setInterval(show,1000);
+}
+function stopCount(done){
+ clearInterval(countTimer);
+ $("count").innerHTML=done?"&#10003;<small>ID card sent</small>":"";
+}
+
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ const enteredAge=Number($("age").value);
+ if(!Number.isInteger(enteredAge)||enteredAge<16){
+  message.textContent="Only players aged 16 or older can register. / អនុញ្ញាតតែអ្នកលេងអាយុ ១៦ ឆ្នាំឡើងទៅប៉ុណ្ណោះ។";
+  $("age").focus();return;
+ }
+ submitBtn.disabled=true;message.textContent="Submitting...";
+ startCount(15);
+ try{
+  joinDate=new Date().toLocaleDateString("en-GB");
+  memberNumber="APX-"+crypto.randomUUID().replaceAll("-","").slice(0,8).toUpperCase();
+  updateCard();
+  const canvas=await generateCard();
+  const data={
+   playerName:$("player").value.trim(),age:$("age").value,gender:$("gender").value,
+   telegramUsername:$("telegram").value.trim(),gameName:$("gameName").value.trim(),cpmId:$("cpmid").value.trim(),
+   memberNumber,joinDate,status:status(),cardImage:canvas.toDataURL("image/png")
+  };
+  message.textContent="Sending your card to APEX for review...";
+  const response=await fetch(WORKER_URL+"/register",{
+   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)
+  });
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||"Registration failed");
+  if(!result.connectUrl)throw new Error("Telegram connection link missing.");
+  stopCount(true);
+  message.textContent="Opening Telegram. Press Start in the bot. If it did not open, use the button below.";
+  const link=document.createElement("a");link.href=result.connectUrl;
+  link.textContent="Open Telegram bot";link.className="tg";
+  link.target="_blank";link.rel="noopener noreferrer";message.appendChild(link);
+  setTimeout(()=>{window.location.href=result.connectUrl},1500);
+ }catch(error){
+  stopCount(false);
+  message.textContent="Could not send your registration. Check your internet and try again.";
+  console.error(error);
+ }finally{submitBtn.disabled=false;}
+});
+updateCard();
+</script>
+</body>
+</html>
