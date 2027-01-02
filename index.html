@@ -245,8 +245,7 @@ footer{color:#9bb1d0}
 <div class="bg-wash"></div><div class="ambient one"></div><div class="ambient two"></div>
 <div class="scanlines"></div><canvas id="fx-bg" aria-hidden="true"></canvas>
 <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Turn sound off">SOUND: ON · សំឡេងបើក</button>
-<button type="button" class="music-toggle" id="musicToggle" aria-pressed="false" aria-label="Play background music">♫ MUSIC: OFF</button>
-<audio id="apexBackgroundMusic" src="music/background.mp3" loop preload="none"></audio>
+<audio id="apexBackgroundMusic" src="music/background.mp3" loop autoplay playsinline preload="auto"></audio>
 
 <header>
  <img src="apex-logo.jpg" class="logo" alt="APEX logo">
@@ -368,17 +367,14 @@ function playClick(kind="click"){
   osc.start(now);osc.stop(now+.17);
  }catch(err){/* Audio is optional; registration must still work. */}
 }
-// Background music is separate from the existing button/touch sound effects.
+// APEX background music: automatically attempt playback when the page opens.
+// Browsers may block audible autoplay until the visitor interacts with the page.
 const backgroundMusic=document.getElementById("apexBackgroundMusic");
-const musicToggle=document.getElementById("musicToggle");
 backgroundMusic.volume=0.35;
-musicToggle.addEventListener("click",async()=>{
- if(backgroundMusic.paused){
-  try{await backgroundMusic.play();musicToggle.textContent="♫ MUSIC: ON";musicToggle.setAttribute("aria-pressed","true");musicToggle.setAttribute("aria-label","Pause background music");}
-  catch(error){musicToggle.textContent="♫ TAP TO PLAY";console.warn("Background music could not play:",error);}
- }else{
-  backgroundMusic.pause();musicToggle.textContent="♫ MUSIC: OFF";musicToggle.setAttribute("aria-pressed","false");musicToggle.setAttribute("aria-label","Play background music");
- }
+window.addEventListener("load",()=>{
+ backgroundMusic.play().catch(error=>{
+  console.info("The browser blocked autoplay with sound.",error);
+ });
 });
 
 const soundToggle=document.getElementById("soundToggle");
