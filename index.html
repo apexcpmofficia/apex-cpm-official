@@ -220,6 +220,20 @@ footer{color:#9bb1d0}
 @media(max-width:420px){#card .face{padding:16px;min-height:285px}#card .cardinfo{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 8px}#card .cardhead{grid-template-columns:44px 1fr auto;column-gap:9px}#card .cardhead img{width:44px;height:44px}#card .cardbrand{font-size:12px}#card .cardtitle{font-size:9px}#card .cardhead:after{font-size:8px;padding:6px 7px}#card .avatar{width:58px;height:58px}#card .identity strong{font-size:15px}}
 
 </style>
+
+<style id="apex-water-ripple-refinement">
+/* Small water-drop touch ripple: compact, soft and fast */
+.ripple{
+  width:8px!important;height:8px!important;border:1px solid rgba(120,218,255,.82)!important;
+  border-radius:50%;pointer-events:none;z-index:9999;
+  background:radial-gradient(circle,rgba(150,225,255,.20) 0%,rgba(90,195,255,.08) 48%,transparent 72%)!important;
+  box-shadow:0 0 7px rgba(69,201,255,.28)!important;
+  animation:apexWaterDrop .62s cubic-bezier(.18,.62,.35,1) forwards!important;
+}
+.ripple:after{content:"";position:absolute;inset:-1px;border:1px solid rgba(135,220,255,.62);border-radius:50%;animation:apexWaterRing .62s .06s ease-out forwards}
+@keyframes apexWaterDrop{0%{transform:translate(-50%,-50%) scale(.35);opacity:.85}100%{transform:translate(-50%,-50%) scale(3.2);opacity:0}}
+@keyframes apexWaterRing{0%{transform:scale(.5);opacity:.55}100%{transform:scale(2.1);opacity:0}}
+</style>
 </head>
 <body>
 <div class="bg-wash"></div><div class="ambient one"></div><div class="ambient two"></div>
